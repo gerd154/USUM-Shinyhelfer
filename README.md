@@ -1,5 +1,6 @@
 # USUM Shinyhelfer & SH SD-Karten Manager
 
+Du willst Shinys hunten und dabei alle Begegnungen automatisch mitzählen lassen? Hast du deine Shiny-Jagden bisher von Hand in verschiedenen Apps dokumentiert, zum Beispiel auf deinem Handy? Dafür gibt es jetzt eine einfache Lösung. Der Shinyhelfer zählt deine Begegnungen je nach Jagdmethode. Du kannst deine Shiny-Funde archivieren und später in der Statistik nachsehen, wie viele Begegnungen du für deine Jagden gebraucht hast. Das deutschsprachige Plugin läuft direkt auf dem Nintendo 3DS in Pokémon Ultrasonne und Ultramond 1.0.
 Zwei deutschsprachige Werkzeuge für die Shiny-Jagd in **Pokémon Ultrasonne und Ultramond 1.0** auf dem Nintendo 3DS. Der Shinyhelfer zählt Begegnungen und verwaltet Funde auf der Konsole. Der optionale Windows-Manager verteilt das Plugin, sichert die Daten und führt Archive mehrerer Geräte zusammen.
 
 Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.
