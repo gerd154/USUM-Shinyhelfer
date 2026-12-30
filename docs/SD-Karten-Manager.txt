@@ -1,0 +1,258 @@
+SH SD-Karten Manager 0.8.0
+Portable Windows-Anwendung
+
+Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.
+
+START
+
+SH SD-Karten Manager 0.8.0.exe in einem beschreibbaren Ordner auf dem PC starten.
+Die Anwendung legt neben der EXE den Ordner Shinyhelfer-Daten an.
+Bei einem Umzug die EXE und diesen Ordner gemeinsam kopieren.
+Es ist keine Python-Installation nötig.
+
+ERSTINSTALLATION UND VERWALTUNG
+
+Speichere im Spiel und schalte den 3DS aus. Die SD-Karte braucht
+Luma3DS. Der Manager prüft den luma-Ordner und erkennt eine Luma-
+Konfiguration oder eine passende boot.firm. Aktiviere den Plugin-
+Loader auf dem 3DS. Im Manager unter GERÄTE die SD-Karte einlegen.
+Bei mehreren Karten das Laufwerk über SD WÄHLEN auswählen.
+
+GERÄT HINZUFÜGEN öffnet die Geräteverwaltung. Einen freien Platz
+von 01 bis 06 wählen und den Gerätenamen bestätigen. Der Manager
+zeigt die Namen aus US und UM. Er schlägt den vorhandenen Namen
+oder GERAET1 bis GERAET6 vor. Erlaubt sind bis zu 23 Buchstaben
+(A–Z, a–z), Ziffern, Bindestriche, Unterstriche und Leerzeichen
+zwischen Wörtern. Die Zuordnung erfolgt über die Volumenkennung.
+
+Mit dem voreingestellten Häkchen ergänzt der Manager fehlende Namen
+in Shinyhelfer/Einstellungen/geraet.txt für beide Editionen. Bei
+abweichenden Namen fragt er vor dem Ersetzen nach. NEIN lässt die
+vorhandenen Namen stehen und ergänzt nur leere Felder. Ohne Häkchen
+bleibt der Name auf dem PC. Bei einer zugeordneten Karte öffnet
+GERÄTENAME dieselben Einstellungen. Frühere Funde behalten ihren
+Namen. Eindeutig zugeordnete Funde ohne Namen können beim Abgleich
+aller Geräte ergänzt werden. Änderungen im Editor haben Vorrang.
+
+Bestehende Zuordnungen aus 0.7.1 bleiben erhalten. Beim nächsten
+Serienlauf prüft der Manager die Namen einmal pro Karte. Mit
+GERÄT ENTFERNEN die Zuordnung nach Bestätigung lösen. Sicherungen,
+SD-Daten und Funde bleiben erhalten. Bei einer Ersatzkarte den
+Platz neu zuordnen. Doppelklick auf eine Gerätezeile öffnet die
+jüngste Sicherung der aktuell zugeordneten Karte.
+
+Die gemeinsame ZIP für Ultra Sonne und Ultra Mond auswählen.
+SHINYHELFER INSTALLIEREN anklicken und die Installation bestätigen.
+Bei einer fehlenden Edition steht dort EDITION ERGÄNZEN. Für
+bestehende Installationen SICHERN + UPDATE wählen. Mit SD SICHER
+AUSWERFEN die Karte freigeben.
+
+SERIENLAUF
+
+Vor dem ersten Lauf alle benötigten Karten unter GERÄTE hinzufügen.
+SERIENLAUF STARTEN öffnet die Aufgaben- und Geräteauswahl. Alle
+eingerichteten Geräte sind zunächst ausgewählt. Häkchen einzeln
+ändern oder ALLE AUSWÄHLEN bzw. AUSWAHL LEEREN verwenden.
+Die Starttaste zeigt die Anzahl. Mindestens ein Gerät auswählen.
+
+LETZTE AUSWAHL übernimmt Aufgaben, Karten, ZIP und Ordner vom
+letzten abgeschlossenen Lauf. Die Einstellungen vor dem Start
+prüfen. Fehlende Pfade neu auswählen. Karten einzeln in beliebiger
+Reihenfolge einlegen. Der Manager prüft jede Karte zweimal. Eine
+nicht ausgewählte Karte wird übersprungen. Sicher auswerfen und
+eine der im Popup genannten Karten einlegen.
+
+- SHINYHELFER INSTALLIEREN ODER AKTUALISIEREN
+  Die gemeinsame ZIP einmal wählen. Beide Titelordner werden
+  angelegt oder aktualisiert und anschließend geprüft.
+- ARCHIVABGLEICH
+  Kein Archivabgleich führt nur die anderen gewählten Aufgaben aus.
+  Nur sammeln ergänzt das Gesamtarchiv mit den gewählten Karten.
+  Letztes Gesamtarchiv verteilen übernimmt das vorhandene Archiv
+  in beide Editionen. Sammeln und anschließend verteilen erstellt
+  zuerst ein neues Gesamtarchiv und verteilt genau diese Fassung.
+- SPIELSTÄNDE VERTEILEN
+  Den zu kopierenden Ordner einmal auswählen. Die Dateien werden
+  nach den anderen Aufgaben kopiert. Für einen reinen Spielstandlauf
+  Kein Archivabgleich wählen und nur die Verteilung aktivieren.
+
+SAMMELN UND ANSCHLIESSEND VERTEILEN
+
+Im ersten Durchlauf die gewählten Karten einzeln einlegen. Der Manager
+sichert US und UM getrennt. Das letzte vollständige Gesamtarchiv
+bleibt die Grundlage. Neue Funde werden ergänzt, Änderungen und
+Löschungen im Editor haben Vorrang. Bei eindeutiger Herkunft ergänzt
+der Manager fehlende Gerätenamen anhand der ursprünglichen Sicherungen.
+Bei einem Konflikt hält er vor der Verteilung an.
+
+Die letzte gewählte Karte eingelegt lassen. Der Manager zeigt die Fundzahl
+und fragt einmal, ob er das neue Gesamtarchiv verteilen soll.
+Bei JA erhält die eingelegte Karte zuerst das neue Archiv. Nach der
+Freigabe die übrigen gewählten Karten erneut einlegen. Die Reihenfolge
+ist frei. Der Manager vergleicht die Archive mit der ersten Sicherung,
+sichert die Daten erneut und prüft beide Kopien. Bei einer Änderung
+zwischen den Durchläufen hält er vor dem Schreiben an. Updates und
+Spielstände werden nur im ersten Durchlauf übertragen. Bei NEIN
+bleibt das neue Gesamtarchiv auf dem PC.
+
+PAUSE UND FORTSETZEN
+
+PAUSIEREN unterbricht den Lauf. Nach einem Neustart FORTSETZEN wählen.
+Der Manager merkt sich in Shinyhelfer-Daten\Serienlauf.json die
+Aufgaben, die erledigten Geräte, die Sicherungen und das Gesamtarchiv.
+Die ZIP und der Spielstandordner müssen für den ersten Durchlauf am
+selben Ort bleiben. ABBRECHEN beendet den Lauf nach Bestätigung.
+Alle erledigten Aufgaben und Sicherungen bleiben erhalten.
+
+Die Geräteauswahl bleibt beim Fortsetzen erhalten. Im Popup siehst
+du für jedes Gerät den Fortschritt. Bei zwei Durchläufen gibt es
+getrennte Zeilen für Sammeln und Verteilen. Der Manager nennt die
+letzte offene Karte. Bei einem Teillauf bleiben frühere Funde der
+ausgelassenen Geräte im Gesamtarchiv erhalten. Neue Funde dieser
+Geräte kommen beim nächsten Abgleich mit diesen Karten hinzu.
+
+Die Gerätetabelle zeigt die Plugin-Prüfung, Sicherung und Import.
+In der Spalte Dateien steht N für neu, E für ersetzt, I für identisch
+und Ü für übersprungen. Die Abschlussübersicht zeigt pro Gerät die
+Plugin-Versionen, den Archivstatus und die Sicherungen. Über die
+Schaltfläche für übersprungene Dateien die Dateinamen anzeigen. Für die Freigabe den Hinweis im Manager abwarten.
+
+SPIELSTÄNDE
+
+Den Ordner selbst wählen, den du ins SD-Stammverzeichnis kopieren
+möchtest. Beispiel: Desktop\3ds landet unter D:\3ds. Die Unterordner
+bleiben erhalten. Die Vorschau zeigt nach der Auswahl die Zielpfade.
+Bei jedem Kartenwechsel prüft der Manager die Dateien und zeigt Neu,
+Ersetzen oder Identisch an. Über ZIELPFADE und per Doppelklick auf
+eine Zeile lässt sich der vollständige Pfad ansehen.
+Luma, Nintendo 3DS und die Bootdateien sind als Ziele gesperrt.
+
+Bei abweichenden vorhandenen Dateien fragt der Manager je Datei
+oder einmal für alle Karten des Laufs. JA ersetzt nach Sicherung,
+NEIN überspringt und ABBRECHEN beendet den Lauf. Die Spielstände
+der aktuellen Karte bleiben bei Abbruch der Abfrage unverändert.
+Bereits erledigte Plugin- und Archivaufgaben bleiben bestehen.
+Die Originale liegen in Shinyhelfer-Daten\Gerät-01\Spielstände\
+Zeitstempel\ mit dem vollständigen relativen Zielpfad.
+
+SD SICHER AUSWERFEN
+
+Der Manager prüft die Volumenkennung unmittelbar vor der Freigabe.
+Die Schaltfläche gilt für die ausgewählte Karte. Windows sperrt das
+Laufwerk, schreibt zwischengespeicherte Daten und erhält die Anfrage
+zum Auswerfen des Mediums. Der Kartenleser bleibt angeschlossen.
+Erst bei der Meldung SD FREIGEGEBEN die Karte entnehmen.
+
+Beim automatischen Auswurf versucht der Manager bei einer vorübergehend
+verweigerten Laufwerkssperre bis zu drei weitere Male, die Karte
+freizugeben. Die Wartezeiten betragen 1, 2 und 3 Sekunden. Das Fenster
+zeigt den nächsten Versuch an. Die Karte eingelegt lassen. Der Manager
+prüft die Kennung erneut und wiederholt nur den Auswurf.
+
+Scheitern alle Versuche oder tritt ein anderer Auswurffehler auf,
+wartet der Manager auf die manuelle Freigabe. Geöffnete Dateien
+und Explorer-Fenster schließen
+und SD SICHER AUSWERFEN erneut wählen. Die Sicherung und das bereits
+geprüfte Update müssen dafür nicht wiederholt werden. Nach
+erfolgreicher manueller Freigabe läuft die Serie automatisch weiter. Unterstützt
+der Kartenleser den Auswurf nicht, die Windows-Funktion verwenden.
+Das Programm erzwingt keinen Auswurf.
+
+Die ZIP muss die identische USUM.3gx für beide Editionen enthalten.
+Der Manager prüft die Version, die Titelkennungen, die Dateistruktur
+und die ZIP-Prüfsummen. Eine fehlende USUM.3gx wird angelegt. Eine
+fremde USUM.3gx oder ein fehlerhaftes Archiv stoppt die Installation.
+Bei einem Schreibfehler versucht der Manager, die früheren Plugin-
+Dateien wiederherzustellen. Wird die Karte währenddessen getrennt,
+die zuvor gesicherten Dateien gegebenenfalls manuell zurückkopieren.
+Der Manager kopiert Spielstände nur bei aktivierter Verteilung und
+aktualisiert die Archive auf der SD-Karte nur bei gewähltem Import.
+
+SICHERUNGEN
+
+Jede Sicherung erhält einen eigenen Zeitstempel im Ordner
+Shinyhelfer-Daten\Gerät-01\Zeitstempel\US bzw. UM.
+Dort liegen die vorhandenen archiv.dat und die bisherige USUM.3gx.
+Die Tabelle zeigt den letzten gesicherten Stand. Ein Strich bedeutet,
+dass keine Archivdatei gefunden wurde. 0 steht für ein leeres Archiv.
+Ein Doppelklick unter SICHERUNGEN öffnet die zugehörigen Ordner.
+
+ZUSAMMENFÜHREN UND ARCHIV-EDITOR
+
+Unter ZUSAMMENFÜHREN lassen sich die letzten Sicherungen auf dem PC
+prüfen. Sind alle eingerichteten Geräte gesichert, BEIDE EDITIONEN auswählen
+und ARCHIV SPEICHERN anklicken, um daraus ein Gesamtarchiv zu bilden.
+Teilauswahlen können separat gespeichert werden. Der Editor arbeitet
+ausschließlich mit dem letzten vollständigen USUM-Gesamtarchiv.
+
+Im Reiter ARCHIV-EDITOR Funde suchen und nach Methode oder Edition
+filtern. HINZUFÜGEN, BEARBEITEN oder LÖSCHEN wählen. Ein Doppelklick
+auf eine Zelle öffnet den passenden Bearbeitungsdialog. Beim Zufallsfund
+bleiben Begegnungen, Multi-Stand und Phase leer. Bei SPEICHERN wird
+eine neue Fassung mit Zeitstempel erstellt. VERWERFEN macht nicht
+gespeicherte Änderungen rückgängig.
+
+BEDIENUNG DER TABELLE
+
+Klick auf eine Spaltenüberschrift sortiert die angezeigten Funde.
+Ein zweiter Klick kehrt die Reihenfolge um. Der Pfeil zeigt die
+Sortierrichtung. Ein Doppelklick auf den Trennstrich rechts neben
+der Überschrift passt die Breite an die sichtbaren Werte an.
+
+In den Auswahllisten für Pokémon, Methode, Edition und Fundort
+einen Teil des gewünschten Begriffs eintippen. Beim Fundort findet
+„ult“ oder „zero“ die Ultradimension Zero. Mit den Pfeiltasten
+wählen, mit Enter übernehmen und mit Escape die Suche abbrechen.
+
+UNBEKANNTE ANGABEN UND ZEITEN
+
+Für Begegnungen, Bälle, Multi-Begegnungen oder die Phasennummer
+„Unbekannt“ eingeben. 0 bleibt ein gezählter Wert. Ein leeres Feld
+für Multi oder Phase bedeutet, dass die Angabe entfällt. Datum und
+Uhrzeit lassen sich einzeln eintragen. Das jeweils andere Feld darf
+leer bleiben. 00:00 bezeichnet Mitternacht.
+
+ARCHIVFORMATE UND SHINYHELFER 0.7.3
+
+Für die Installation die gemeinsame ZIP 0.7.3 wählen.
+Im Serienlauf SHINYHELFER INSTALLIEREN ODER AKTUALISIEREN aktivieren.
+Für die Verteilung der vorhandenen Fassung LETZTES GESAMTARCHIV
+VERTEILEN wählen. Falls seitdem neue Funde auf den Geräten hinzugekommen
+sind, SAMMELN UND ANSCHLIESSEND VERTEILEN verwenden.
+
+Der Manager prüft das tatsächliche Format und die Lese- und
+Schreibangaben beider 3GX-Dateien. Ab Shinyhelfer 0.6.6 stehen diese
+in der 3GX-Beschreibung SHFMT1. Bei 0.6.3, 0.6.4 und 0.6.5 prüft
+der Manager die vorhandenen Kennungen für SNF6. Ungültige Angaben
+oder fehlende Unterstützung stoppen die Verteilung vor dem Schreiben.
+Die Statistik im Shinyhelfer zählt beide Editionen gemeinsam.
+Der lokale Begegnungszähler des Geräts bleibt auf der SD-Karte.
+
+Die vollständigen Fassungen liegen in
+Shinyhelfer-Daten\Zusammengeführt\USUM\Zeitstempel\Archiv\archiv.dat.
+Neben der DAT liegt bei neuen Fassungen eine archiv.txt für den PC.
+TXT LADEN liest eine bearbeitete Manager-TXT mit denselben Fund-IDs
+in den Editor ein. Änderungen prüfen und mit SPEICHERN übernehmen.
+Die zusätzlich erzeugte Shinyhelfer.txt ist für den Import im Plugin
+bestimmt. Das Plugin ergänzt damit nur neue Funde. Korrekturen und
+Löschungen über den Serienlauf übertragen. TXT LADEN kann auch einen
+Plugin-Export öffnen, wenn die Fund-IDs zum Gesamtarchiv passen.
+
+Die zugehörige Revision.json hält Bearbeitungen und Löschungen fest.
+Die vorherige Fassung bleibt erhalten. Änderungen im Editor werden
+erst bei einem bestätigten Import auf die SD-Karten übertragen.
+Die Einzelarchive unter Gerät-01 bis Gerät-06 bleiben Originale.
+
+Im Shinyhelfer unter BEIDE EDITIONEN das gesamte Archiv anzeigen.
+NUR US und NUR UM zeigen die Funde der gewählten Edition. Einträge
+der anderen Edition bleiben im Plugin schreibgeschützt.
+
+TESTSTAND
+
+Die portable EXE mit eingebettetem Symbol wurde unter Windows
+in einem separaten Ordner gestartet. Simulierte Karten mit 1, 2,
+4 und 6 Geräten sowie 3 von 6 geprüft. Die Auswahl blieb nach
+Pausen erhalten. Die Tests umfassten Namensvergabe, Wiederherstellung
+bei Schreibfehlern, übersprungene Dateien, falsche Karten, beide
+Durchläufe, Editoränderungen und Löschungen. Das Gesamtarchiv wurde in zwölf simulierten Titelordnern bytegleich geprüft.
+Der Praxistest von Manager 0.8.0 auf echten SD-Karten steht aus.

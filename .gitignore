@@ -1,0 +1,40 @@
+# Lokale Builds und Python
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+*.o
+*.elf
+*.3gx
+*.exe
+*.dll
+*.zip
+# Persönliche Daten und Spielmaterial
+Shinyhelfer-Daten/
+Sicherheitskopie/
+Arbeitskopien/
+Nintendo 3DS/
+luma/
+*.cia
+*.3ds
+*.cxi
+*.cfa
+*.romfs
+*.sav
+*.dat
+*.bak
+*.dmp
+*.log
+*.tmp
+*.lnk
+*.wav
+*.bcwav
+*.ips
+*.bin
+*.json
+!manager/catalog.json
+.env*
+Thumbs.db
+Desktop.ini

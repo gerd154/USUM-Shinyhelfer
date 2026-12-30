@@ -1,0 +1,371 @@
+USUM – Shinyhelfer 0.7.3
+Gemeinsame Testfassung für Pokémon Ultrasonne und Ultramond 1.0
+
+Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.
+
+INSTALLATION
+
+1. Im Spiel speichern und das Spiel vollständig schließen. Auf dem PC
+   die Titelordner beider Editionen unter luma/plugins sichern.
+2. Den Ordner luma aus der ZIP ins Hauptverzeichnis der SD-Karte kopieren.
+   Die vorhandene USUM.3gx ersetzen. Beide Editionen nutzen dieselbe Datei.
+
+   Ultra Sonne   luma/plugins/00040000001B5000/USUM.3gx
+   Ultra Mond    luma/plugins/00040000001B5100/USUM.3gx
+
+3. Den Plugin-Loader in Luma3DS aktivieren. Mit Hoch+B das Menü öffnen.
+   Im Kopf stehen die aktive Edition und Version 0.7.3.
+   Die Daten liegen je Edition im eigenen Ordner Shinyhelfer.
+   Ab 0.5.9 liegen sie in Archiv, Sicherungen, Export, Import,
+   Jagden und Einstellungen. Beim Wechsel von älteren Versionen
+   ordnet das Plugin vorhandene Dateien beim ersten Start zu.
+
+VOLLSTÄNDIGER NEUSTART DES 3DS
+
+Den Spielstand zuerst im Spiel speichern. Mit Hoch+B das Menü
+öffnen. Unter ERWEITERTE EINSTELLUNGEN den Punkt 3DS NEU STARTEN
+wählen. Die Ausgangsauswahl ist NEIN. Mit B oder A bei NEIN
+abbrechen. Erst JA wählen, mit A bestätigen und die Taste loslassen.
+
+Der Shinyhelfer sichert die Dateien in Archiv, Jagden und Einstellungen
+der aktuellen Edition unter Shinyhelfer/Sicherungen/Neustart-<Zeitwert>.
+Er liest jede Kopie zurück und vergleicht den Inhalt mit der Quelle.
+Erst danach fordert er den vollständigen Neustart an. Bei einer
+fehlgeschlagenen Sicherung oder einem Fehler des Systemdienstes
+erscheint ein Hinweis. Mit B zurückgehen. Ein Ordner mit der Endung
+.tmp kennzeichnet eine unvollständige Kopie. Die vorherigen Sicherungen
+bleiben bestehen. Der Shinyhelfer sichert den Spielstand nicht.
+
+STATISTIK UND TESTMODUS
+
+STATISTIK steht unter ARCHIV. Mit A öffnen. Mit L oder Links zur
+vorherigen Seite, mit R oder Rechts zur nächsten. Die vier Seiten
+ALLGEMEIN, REKORDE, JAGDMETHODEN und GERAETE sind zyklisch
+angeordnet. Mit B zurück zum Hauptmenü.
+Die Übersicht verwendet beide Editionen und zählt jede Fund-ID
+einmal. Phasen- und Zufallsfunde zählen zu den Funden und Bällen.
+Der Jagddurchschnitt und die Jagdrekorde verwenden nur abgeschlossene
+Jagden mit bekanntem Stand. Bei Multihunts zählt der gemeinsame Stand.
+BEGEGNUNGEN BISHER zählt auf diesem Gerät alle erkannten Gegner,
+auch ohne aktive Jagd und bei ausgeschalteter Jagdzählung. Der
+erste Rufer und jeder erschienene SOS-Helfer zählen einzeln.
+Ein erfolgloser Hilferuf, ein Zielwechsel und eine nachträgliche
+Zuordnung erhöhen den Gesamtstand nicht. Erkannte Starter und
+Geschenke zählen beim Erhalt. Ab 0.7.1 gilt diese Regel für neue
+Begegnungen. Der vorhandene Stand aus 0.7.0 wird übernommen.
+Die lokalen Zähler beider Editionen werden zusammengezählt. Eine
+manuelle Korrektur oder ein Archivimport erhöht den Zähler nicht.
+
+GERAETE zeigt pro Gerätename die Fundzahl, das zuletzt gefundene
+Pokémon und dessen Datum. OHNE NAMEN fasst Funde ohne Gerätenamen
+zusammen. Für den letzten Fund zählt zuerst das Datum, dann die
+Uhrzeit. Am gleichen Tag haben Einträge mit Uhrzeit Vorrang.
+Bei Gleichstand zählt der letzte Eintrag in der Archivansicht.
+Fehlt bei allen Funden eines Geräts das Datum, bleiben Pokémon
+und Datum leer. Mit Hoch/Runter ein Gerät wählen. A öffnet den
+letzten Fund anhand seiner Fund-ID oder, ohne Datum, den ersten
+Eintrag des Geräts. Das Archiv zeigt beide Editionen und nur
+dieses Gerät. B führt zur gleichen Geräteauswahl zurück.
+
+Unter ERWEITERTE EINSTELLUNGEN bei SHINYS ERZWINGEN mit A die
+Touch-Tastatur öffnen. ICH BIN EIN CHEATER mit Leerzeichen eingeben
+und erst dann OK antippen. B bricht ab. Mit A am eingeschalteten
+Schalter deaktivieren. Der Testmodus ist für reguläre Begegnungen
+vorgesehen. Die Regeln für Geschenke und Shiny-Sperren bleiben bestehen.
+
+ARCHIV UND TOUCHSCREEN
+
+Das Archiv zeigt beim Öffnen die Funde beider Editionen auf derselben
+SD-Karte. Es beginnt beim ersten Eintrag der aktiven Edition. Nach der
+Archivierung öffnet sich der neue Fund. Der Schalter oben auf dem
+Touchscreen wechselt zwischen BEIDE EDITIONEN und NUR US bzw. NUR UM.
+Die Suche und die Filter bleiben erhalten. Bei einem ausgeblendeten
+Fund springt die Ansicht zum ersten passenden Eintrag.
+
+SCHREIBGESCHÜTZT kennzeichnet Funde aus dem anderen Titelordner
+sowie importierte Funde mit ausdrücklich fremder Edition. Die
+Optionen für Bearbeitung, Löschen und Wiederaufnahme sind gesperrt.
+Das Plugin öffnet das andere Archiv nur zum Lesen. Bei gleicher
+Fund-ID zeigt es den Eintrag aus dem aktiven Archiv. Export, Import,
+Gerätename und Sicherungen betreffen den aktiven Titelordner.
+
+Bei eingeklappter Tastatur auf GERAET oder die Pfeile tippen.
+Die Auswahl wechselt zwischen allen Geräten, Funden ohne Namen
+und den im Archiv gespeicherten Gerätenamen. Die Auswahl lässt sich
+mit Edition, Methode, Phasenfilter und Pokémon-Suche kombinieren.
+Beim Öffnen über das Hauptmenü sind alle Geräte ausgewählt.
+Bei eingeklappter Tastatur setzt FILTER ZURUECKSETZEN die Suche,
+den Geräte-, Methoden- und Phasenfilter zurück. Beide Editionen
+sind dann sichtbar. Die Liste beginnt wieder beim ersten Fund.
+
+Hoch/Runter blättert. L/R wechselt die Kategorie, X den Phasenfilter.
+Y öffnet oder schließt die Tastatur. OK klappt sie ein und behält
+Suchbegriff, Filter und Auswahl. Zum Löschen der Suche bei
+eingeklappter Tastatur auf den Suchbegriff tippen. A öffnet die
+Optionen, B führt zurück. EINTRAG 3/7 meint den dritten von sieben
+sichtbaren Treffern.
+
+Unter Archiv > Optionen können Datei- und Gerätenamen bis zu 23
+Zeichen lang sein. LEER fügt ein Leerzeichen zwischen Wörtern ein.
+OK bestätigt wie A. Nach dem Export wird der vollständige Name
+angezeigt, z. B. GERAET 2-2.txt. Die Datei liegt in Export/.
+Für den Import die gewünschten TXT-Dateien in Import/ ablegen.
+Bei der manuellen Zielsuche bestätigt OK das auswählbare Pokémon.
+Bei einem reinen Suchhinweis bleibt OK inaktiv.
+
+JAGD IM LAUFENDEN KAMPF WECHSELN
+
+Mit Hoch+B das Menü öffnen. Unter ZIEL die Methode und das Pokémon
+wählen. Die Vorschau zeigt die bisherige und die neue Jagd sowie die
+zusätzlich gezählten Begegnungen. A bestätigt, B bricht ab. Die alte
+Jagd kommt standardmäßig in die Kurzliste. Mit Hoch/Runter kannst du
+stattdessen das Löschen wählen. Das Löschen und das Verdrängen eines
+Eintrags bei voller Kurzliste brauchen eine weitere Bestätigung.
+Ohne aktive Jagd entfällt die Auswahl. Unter OPTIONEN lässt sich die
+Jagd auch während des Kampfes abbrechen. Bei einem offenen Shiny-Fang
+bleibt die alte Jagd erhalten. Die laufende Fangsequenz erst abwarten.
+
+Bei SOS zählt der erste Rufer nie. Vor dem ersten Hilferuf beginnt die
+Kette bei 0. Bereits erschienene Helfer zählen für die Kette, passende
+Helfer für die Jagd. Die Zählpause gilt auch für die Übernahme.
+Bei mehr als 32 Helfern oder unklarer Zuordnung die Vorschau prüfen.
+Die letzten 256 Helfer stehen für die nachträgliche Zuordnung bereit.
+Bei früheren Ballwürfen die Übernahme bestätigen. Eine schon erkannte
+Phase bleibt der ursprünglichen Jagd zugeordnet.
+
+Bei Wild zählt die laufende wilde Begegnung auch bei anderer Art.
+Legenden, Ultrabestien und Static zählen nur beim passenden Gegner.
+Bei Ditto in Konikoni das Exemplar auf dem Touchscreen auswählen.
+Starter und Geschenke zählen erst beim Erhalt. Beim Rückwechsel zur
+gleichen Jagd zählt die bereits erfasste Begegnung nicht erneut.
+
+ZUFALLSFUNDE
+
+Bei einem bestätigten Shiny-Fang außerhalb der Jagd fragt der
+Shinyhelfer auf dem Touchscreen, ob du den Fund archivieren möchtest.
+Mit JA speichern oder mit NEIN verwerfen. Ein fehlgeschlagener
+Speicherversuch lässt die Abfrage offen. Den Fang mit JA erneut
+speichern. Vor dem Schließen des Spiels die Abfrage abschließen.
+
+Bei SOS-Auto und manueller SOS-Jagd ist der erste Gegner ein
+Zufallsfund, auch bei gleicher Art, Form und gleichem Geschlecht.
+Ein zufällig gefangenes Shiny kann als ZUFALLSFUND ins Archiv.
+Die Suche bleibt aktiv. Bei einer laufenden Jagd bleiben normale
+Zielfänge und Phasen-Shinys wie bisher getrennt.
+
+Im Archiv siehst du die Ballzahl und die verfügbaren Fangdaten.
+Begegnungen, Multihunt-Stand und Phase entfallen. Bei einem eigenen
+Zufallsfund kannst du die Ballzahl ändern oder den Eintrag löschen.
+Zufallsfunde werden beim Phasenfilter ausgeblendet.
+
+FANGZUORDNUNG UND OFFENE FUNDE
+
+Gerufene Helfer behalten ihre Rolle, wenn sie selbst um Hilfe rufen.
+Bei unklarer Zuordnung auf dem Touchscreen ERSTER RUFER oder HELFER
+wählen. Bei einer Wildjagd zählt der erste Gegner als Begegnung.
+Ein gerufener Helfer der gesuchten Art kann als Zielfund gelten,
+erhöht den Wildzähler aber nicht. Ein andersartiger Shiny-Helfer
+ist ein Zufallsfund. Das gilt auch bei Wild-Auto.
+
+Zufallsfunde sind auch bei Legenden, Ultrabestien und eindeutig
+erkannten statischen Begegnungen vorgesehen. Bei Reißlaus ist
+der Ort entscheidend. In Konikoni das konkrete Ditto (2 bis 5)
+auf dem Touchscreen auswählen. Bei einer aktiven Ditto-Jagd erfolgt
+die Auswahl beim Erscheinen, sonst bei einem Shiny-Fang. Ist der
+Ort unbekannt, kann das Plugin die statische Begegnung nicht sicher
+zuordnen.
+
+Bei mehreren Zielfängen derselben Jagd SHINY GEFUNDEN auswählen.
+Der älteste Fund erscheint zuerst. Mit A archivieren und bei weiteren
+offenen Fängen den nächsten Fund prüfen. B lässt ihn offen. Ein
+normaler Fang wird beim nächsten Kampf als Fangvorlage verworfen.
+Offene Zufalls- und Phasenfunde werden nach Neustart erneut angeboten.
+Eine wartende Auto-Suche bleibt erhalten.
+
+Bei pausierter Zählung fehlen die während der Pause geworfenen Bälle.
+Bei PAUSE die Ballzahl vor dem Archivieren mit Links/Rechts korrigieren.
+Die Jagd bleibt währenddessen pausiert.
+
+SOFTRESET-SCHUTZ
+
+In ERWEITERTE EINSTELLUNGEN den Schutz einschalten. Bei erkanntem
+Shiny oder einer aktiven SOS-Kette ab 1 fragt der Shinyhelfer bei
+der belegten Taste und bei L + R + START sowie L + R + SELECT nach.
+Die Kombinationen sind auch bei ausgeschaltetem Remapping geschützt.
+Tasten loslassen und auf dem Touchscreen JA oder NEIN wählen.
+HOCH + B öffnet das Menü. Der Schutz sichert keinen Spielstand.
+
+ARCHIVFORMAT UND SH SD-KARTEN MANAGER 0.8.0
+
+Im Archiv mit A die Optionen öffnen. Bei Begegnungen, Multi-
+Begegnungen, geworfenen Bällen oder einer Phasennummer wechselt
+X zwischen einer Zahl und UNBEKANNT. Mit dem Steuerkreuz eine Zahl
+eingeben, mit A speichern oder mit B abbrechen. Die Archivansicht
+blendet unbekannte Zahlen und Zählerstände von 0 aus. Im jeweiligen
+Bearbeitungsfeld bleibt die Null sichtbar. Der Export enthält sie.
+Ein Phasenfund bleibt im Phasenfilter, auch ohne Phasennummer.
+Eine Jagd mit unbekanntem Zählerstand erst nach Korrektur fortsetzen.
+
+Unter DATUM UND UHRZEIT mit Links/Rechts das Feld wählen. Hoch/Runter
+ändert den Wert. X schaltet das Datum um, Y die Uhrzeit. Beide Angaben
+sind unabhängig. Mit A speichern. 00:00 ist eine gültige Uhrzeit.
+Die Optionen für fremde Funde bleiben gesperrt.
+
+Das Plugin liest die bisherigen Archive und Format 6 (SNF6).
+Unbekannte Zähler oder ein Datum ohne Uhrzeit stellen das Archiv
+auf SNF6 um. Die dazugehörigen Exporte heißen SHINYHELFER-ARCHIV-6.
+Vor einem Wechsel auf eine ältere Plugin-Fassung die Daten sichern
+und das frühere Archiv wiederherstellen. Shinyhelfer 0.6.2 kann
+SNF6 nicht lesen.
+
+Für die Installation mit Manager 0.8.0 die ZIP wählen und
+SHINYHELFER INSTALLIEREN ODER AKTUALISIEREN aktivieren. Der Manager
+prüft die Formate in beiden Editionen. Bei Bedarf im selben Lauf
+das letzte Gesamtarchiv verteilen. Manager 0.7.0 blockiert den
+SNF6-Import mit dieser Fassung.
+Für den manuellen TXT-Import die Datei Shinyhelfer.txt aus dem
+Gesamtarchiv im Ordner Import der jeweiligen Edition ablegen.
+Der TXT-Import ergänzt nur neue Fund-IDs. Für die Übernahme von
+Korrekturen und Löschungen den Serienlauf mit Manager 0.8.0 nutzen.
+
+TESTCHECKLISTE 0.7.3
+
+[ ] In Ultra Sonne und Ultra Mond mit Hoch+B das Menü öffnen. Die
+    Versionsnummer 0.7.3, Edition und Akkuanzeige kontrollieren.
+[ ] Lesbarkeit der X11-Schrift im Hauptmenü, in den Einstellungen,
+    im Archiv, in der Statistik und in den Popups prüfen. Lange Namen,
+    Zahlen, Prozentzeichen und die Tastenhinweise kontrollieren.
+[ ] In der Statistik die Tooltips mit Umlauten prüfen. Im Archiv bei
+    einem Phasenfund die Option zum Ändern der Phasennummer anwählen.
+    Der Hinweis mit „ändern“ und „unverändert“ muss lesbar sein.
+[ ] Mit Y im Archiv die Touch-Tastatur einblenden. Ä, Ü und ß prüfen.
+    Die Suche soll wie bisher AE, UE und SS übernehmen. Die Tastatur
+    schließen und FILTER ZURUECKSETZEN prüfen.
+[ ] Das bestehende Archiv in beiden Editionen prüfen. Mit dem Manager
+    0.8.0 die ZIP auswählen und die Versionsanzeige kontrollieren.
+
+WEITERE FUNKTIONSTESTS
+
+[ ] Mit Hoch+B das Menü öffnen. STATISTIK unter ARCHIV und die
+    Ausrichtung von 3DS NEU STARTEN bei den Überschriften prüfen.
+    Auch mit aktiver SOS-Jagd und TESTMODUS AKTIV prüfen.
+[ ] Im Gesamtarchiv die Anzahl der eindeutigen Funde, die Rekorde,
+    die Methoden und den Durchschnitt abgeschlossener Jagden prüfen.
+[ ] Mit L/R und Links/Rechts durch die vier Seiten blättern.
+    In beide Richtungen zwischen Seite 1 und 4 wechseln.
+[ ] GERAETE im Gesamtarchiv prüfen. Doppelte Fund-IDs in US und UM
+    nur einmal zählen. OHNE NAMEN und fehlende Datumsangaben prüfen.
+[ ] Gerät mit Hoch/Runter auswählen und mit A zum letzten datierten
+    Fund springen. Bei gleichnamigen Pokémon auf die Fund-ID achten.
+    Gerätefilter und Schreibschutz in der anderen Edition prüfen.
+    Mit B zur gleichen Auswahl zurückkehren.
+[ ] In ARCHIV die Suche, das Gerät, die Edition, die Methode und
+    den Phasenfilter einschränken. Bei null Treffern die Tastatur
+    einklappen und FILTER ZURUECKSETZEN antippen. Die vollständige
+    Liste beider Editionen muss beim ersten Eintrag beginnen.
+[ ] Ohne aktive Jagd und mit BEGEGNUNGEN MITZAEHLEN: AUS ins
+    hohe Gras gehen. BEGEGNUNGEN BISHER muss je Gegner um 1
+    steigen. Einen erfolgreichen und einen erfolglosen Hilferuf
+    prüfen. Bei Zählpause bleiben die Jagdzähler unverändert.
+    Rückwechsel, manuelle Korrektur, Softreset, Multihunt und
+    Wechsel der Edition prüfen.
+[ ] SHINYS ERZWINGEN mit A öffnen. Falsche und unvollständige
+    Eingabe, Abbruch mit B, vollständige Eingabe und OK prüfen.
+    Die Funktion danach mit A ausschalten.
+
+[ ] Zuerst speichern. Unter ERWEITERTE EINSTELLUNGEN den vollständigen
+    Neustart öffnen. NEIN als Vorgabe prüfen. Mit A und separat mit B
+    abbrechen. Die Konsole muss im Spiel bleiben.
+[ ] Nach erneutem Speichern JA wählen, A drücken und loslassen. Die
+    Konsole soll vollständig neu starten. Nach dem Start Spielstand,
+    Jagd, Einstellungen und Archiv prüfen. Am PC die Sicherung unter
+    Shinyhelfer/Sicherungen/Neustart-<Zeitwert> kontrollieren.
+    Bei einer Fehlermeldung den vollständigen Code notieren.
+
+[ ] In US und UM die Geräte im Archiv mit den Pfeilen durchblättern.
+    GERAET: ALLE, OHNE NAMEN und einzelne Gerätenamen prüfen.
+    Mit Suche, Edition, Methode und Phasenfilter kombinieren.
+    Bei null Treffern den Filter wechseln. Schreibschutz und
+    Rückkehr zur Gesamtliste nach erneutem Öffnen prüfen.
+
+[ ] In US und UM die Version 0.7.3 und das gemeinsame Archiv prüfen.
+    Bei unbekannten Werten und Zählerständen von 0 fehlen die Zeilen.
+    Null im Bearbeitungsfeld prüfen. Auf 1 ändern und wieder auf 0 setzen.
+    Die Uhrzeit 00:00 muss sichtbar bleiben. TXT-Export kontrollieren.
+[ ] Im Archiv mit X eine Zahl auf UNBEKANNT setzen und anschließend
+    wieder eine Zahl eingeben. Den Phasenfilter und den Schreibschutz
+    der anderen Edition kontrollieren.
+[ ] Nur Datum, nur Uhrzeit, beide Werte und 00:00 speichern. Nach
+    Softreset und TXT-Export den Inhalt vergleichen.
+[ ] Bei einem neu archivierten Fund prüfen, dass frühere Funde mit
+    unbekannten Angaben erhalten bleiben. Das Archiv mit dem Manager
+    sichern und den aktualisierten Stand beider Editionen vergleichen.
+
+WEITERE PRÜFUNGEN AUS 0.6.2
+
+[ ] Ultra Sonne und Ultra Mond starten. Version, Archiv und Jagddaten
+    prüfen. Bei SOS-Auto mit einem wilden Shiny den Kampf beginnen.
+    Vor dem Fang darf keine Archivabfrage erscheinen.
+[ ] Ein normales Pokémon fangen. Kein Popup. Beim Shiny einen
+    erfolglosen Wurf prüfen. Erst nach dem Fang erscheint die Abfrage.
+[ ] NEIN wählen. Kein neuer Eintrag. SOS-Auto bleibt aktiv.
+[ ] Einen Shiny-Fang mit JA bestätigen. Der neue Eintrag zeigt
+    Pokémon, ZUFALLSFUND, Ballzahl und verfügbare Fangdaten.
+    Die drei Zählerzeilen fehlen. Nach einem Softreset erneut prüfen.
+[ ] Bei offenem SOS-Auto den nächsten Helfer rufen lassen. Das Ziel
+    wird gewählt. Bei aktiver Zählung beginnt der Stand bei 1.
+[ ] Einen Zufallsfund ohne aktive Jagd testen. Bei zwei Gegnern
+    prüfen, dass nur der tatsächlich gefangene Gegner übernommen wird.
+    Bei einem regulären Zielfang und einem Phasen-Shiny den bisherigen
+    Ablauf prüfen.
+[ ] Ballzahl im Archiv ändern. Die Zähleroptionen und die Wiederaufnahme
+    fehlen. Phasenfilter prüfen. Den Fund in der anderen Edition
+    schreibgeschützt anzeigen lassen.
+[ ] TXT-Export in Export/ erstellen. Eine Kopie in Import/ legen.
+    Der erneute Import muss bekannte Fund-IDs als Duplikate erkennen.
+    Ältere Funde und die Sicherungen in Sicherungen/ prüfen.
+
+[ ] Erste Begegnung und gerufenen Helfer gleicher Art getrennt
+    fangen. Den ersten Rufer als Zufallsfund prüfen. Beim Helfer
+    den Zielfund prüfen. Auch nach einem Ruferwechsel testen.
+[ ] Arktos, Anego, Reißlaus und Ditto ohne Ziel fangen. Kategorie,
+    Ort, Ballzahl und TXT-Import prüfen. Bei Ditto in Konikoni die
+    Auswahl des richtigen Exemplars prüfen. Bei einer aktiven Jagd
+    auf ein anderes Exemplar darf der Stand nicht steigen.
+[ ] Ohne Jagd einen seltenen Rufer antreffen. SOS auswählen. Mit B
+    abbrechen, dann mit A übernehmen. Die Kette startet bei 0. Ein
+    passender Helfer erhöht Kette und Jagdstand. Ein anderer erhöht
+    nur die Kette. Nach dem Wechsel bereits erschienene Helfer prüfen.
+[ ] Im Kampf auf das passende legendäre Ziel wechseln. Die Begegnung
+    zählt einmal. Zu einer anderen Jagd wechseln und zurückkehren.
+    Die Begegnung darf nicht erneut zählen. Mit Wild und Static prüfen.
+[ ] Bei voller Kurzliste Verschieben und Löschen getrennt prüfen.
+    Nach einem Ballwurf den Wechsel abbrechen und dann bestätigen.
+    Bei einer offenen Phase oder einem früheren Shiny-Fang die
+    Zuordnung, die Zählerstände und die Archivierung kontrollieren.
+[ ] Bei Wild-Auto und manueller Wildjagd gleichartige und andersartige
+    SOS-Helfer prüfen. Bei unklarer Rolle die Auswahl prüfen.
+[ ] Zwei Zielfänge vor dem Archivieren mit unterschiedlichen
+    Ständen und Ballzahlen prüfen. Nach Neustart nacheinander
+    archivieren. Bei einer Zählpause die Bälle manuell korrigieren.
+[ ] Offene Zufalls- und Phasenfunde nach einem Neustart prüfen.
+    JA darf nur einen Eintrag erzeugen. NEIN verwirft den Fund.
+    Eine wartende SOS-Auto-Suche soll erhalten bleiben.
+[ ] Einen älteren Fund reaktivieren. Der höhere Multi-Stand und
+    der höhere lokale Stand müssen erhalten bleiben. Bei voller
+    Kurzliste die Abfrage und den ersetzten Eintrag prüfen.
+[ ] Bei eingeschaltetem Schutz beide Reset-Kombinationen und die
+    Einzeltaste mit Shiny, SOS-Kette ab 1 und normalem Gegner
+    prüfen. JA und NEIN testen. Beide Kombinationen auch ohne
+    Remapping testen. HOCH + B öffnet weiterhin das Menü.
+[ ] Ton, HOME-Menü, Rückkehr zum Spiel und Schließen auf Old
+    und New 3DS prüfen. Vorher im Spiel speichern.
+
+TESTSTAND
+
+Die X11-Schrift und ihre Zeichenzuordnung wurden in beiden Editionen
+in der ARM-Simulation überprüft. Zehn Testsuiten und zusätzliche
+Tastatur- und Schriftprüfungen waren erfolgreich. Die Prüfung der
+Version 0.7.3 auf echter 3DS-Hardware steht noch aus. Der Manager
+0.8.0 wurde mit simulierten SD-Karten geprüft. Die zuvor bestätigten
+Hardwaretests beziehen sich auf die jeweiligen älteren Versionen.

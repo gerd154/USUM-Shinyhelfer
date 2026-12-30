@@ -1,0 +1,646 @@
+USUM – SHINYHELFER
+Changelog der Plugin-Entwicklung
+Plugin-Version 0.7.3
+
+Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.
+
+Das Plugin begann als „Ultra Mond Jagdmenü“ für Ultramond 1.0.
+Ab 0.4.24 läuft dieselbe 3GX auf Ultrasonne und Ultramond 1.0.
+Benötigt wird Luma3DS mit aktiviertem 3GX-Plugin-Loader.
+Die LayeredFS-Mod V4 war die Referenz für den Original-Glitzerton.
+Der separate 100-Prozent-Shiny-Patch diente als Grundlage für den
+späteren optionalen Testschalter im Plugin.
+
+0.7.3 – X11-Schrift und Touch-Tastatur
+  Die Anzeige verwendet X11 Misc Fixed 6×10. Das Raster und die
+  Menüabstände bleiben erhalten. Ä, Ü und ß verwenden die passenden
+  Glyphen der neuen Schrift. Die Eingabe ergibt AE, UE und SS.
+  Die Zeichencodierung des Hinweises für Phasenfunde wurde korrigiert.
+  Die gemeinsame 3GX wurde in beiden ARM-Simulationen geprüft.
+  Hardwaretests für diese Fassung stehen noch aus.
+
+0.7.2 – Geräteübersicht und Archivfilter
+  STATISTIK lässt sich mit L/R und Links/Rechts zyklisch durchblättern.
+  GERAETE zeigt je Gerät die Zahl der Funde, das zuletzt gefundene
+  Pokémon und dessen Datum. Beide Editionen zählen jede Fund-ID einmal.
+  OHNE NAMEN fasst Einträge ohne Gerätenamen zusammen.
+  Mit Hoch/Runter ein Gerät wählen. A öffnet den letzten datierten
+  Fund über dessen Fund-ID. Ohne Datum öffnet sich der erste Eintrag
+  des Geräts. B führt zur bisherigen Auswahl zurück. Fremde Funde
+  bleiben schreibgeschützt.
+  FILTER ZURUECKSETZEN leert bei eingeklappter Tastatur die Suche
+  und setzt alle Filter zurück. Das Archiv zeigt den ersten Fund.
+  Beide Editionen wurden in der ARM-Simulation geprüft. Manager 0.7.1
+  verteilte das Update und die Funde auf sechs simulierte Karten.
+
+0.7.1 – Begegnungen bisher
+  Der lokale Gesamtzähler erfasst jeden erkannten Gegner beim
+  Erscheinen, auch ohne Jagd und bei ausgeschalteter Jagdzählung.
+  Der erste SOS-Rufer und jeder erschienene Helfer zählen einzeln.
+  Erkannte Starter und Geschenke zählen beim Erhalt. Zielwechsel,
+  manuelle Korrekturen und fehlgeschlagene Hilferufe erhöhen den
+  Gesamtstand nicht. Der Zählerstand aus 0.7.0 bleibt erhalten.
+  Die neue Zählung wurde in US und UM simuliert. Manager 0.7.1
+  verteilte im Test die Funde auf sechs simulierte Karten.
+
+0.7.0 – Statistik, Touch-Bestätigung und Menü
+  STATISTIK steht unter ARCHIV. Mit L/R die Seiten ALLGEMEIN,
+  REKORDE und JAGDMETHODEN wechseln. Beide Editionen zusammen
+  auswerten, jede Fund-ID einmal zählen. Multihunts mit dem
+  gemeinsamen Stand berechnen, Phasen- und Zufallsfunde bei
+  Jagddurchschnitt und Jagdrekorden ausnehmen.
+  BEGEGNUNGEN BISHER zählt ab der Einführung pro Gerät. Die
+  beiden lokalen Zähler liegen je Edition in Einstellungen/Statistik.dat.
+  Bei SHINYS ERZWINGEN die vollständige Eingabe ICH BIN EIN CHEATER
+  auf der Touch-Tastatur mit OK bestätigen. 3DS NEU STARTEN
+  linksbündig und mit Abstand unter SOFTRESET-SCHUTZ anzeigen.
+  Manager 0.7.1 unterstützt die Formatangaben SHFMT1 und SNF6.
+  Zehn Testsuiten in beiden ARM-Simulationen bestanden. Serienlauf
+  auf sechs Geräten, Menü, Archivstatistik und Touch-Bestätigung
+  auf Hardware bestätigt. Test des lokalen Zählers noch offen.
+
+0.6.6 – Vollständiger Neustart des 3DS
+  In den erweiterten Einstellungen 3DS NEU STARTEN wählen.
+  NEIN ist vorausgewählt. Vor dem Neustart im Spiel speichern.
+  Nach Bestätigung die Dateien aus Archiv, Jagden und Einstellungen
+  der aktuellen Edition unter Sicherungen/Neustart-<Zeitwert> sichern
+  und byteweise vergleichen. Erst danach den Neustart über ns:s
+  anfordern. Bei einem Fehler im Spiel bleiben.
+  Die 3GX enthält die maschinenlesbaren Formatangaben SHFMT1 für
+  DAT und TXT. Die Archivformate selbst bleiben unverändert.
+  Neun Testsuiten für US und UM bestanden. Vollständiger Neustart
+  auf einem Old Nintendo 3DS mit Luma3DS 13.5 bestätigt.
+
+0.6.5 – Jagdwechsel im Kampf und Archivansicht
+  Jagdmethode und Ziel im laufenden Kampf auswählen oder ändern.
+  Die Vorschau zeigt die Zähleränderung, SOS-Kette und Ballwürfe.
+  A bestätigt, B bricht ab. Die bisherige Jagd in die Kurzliste
+  verschieben oder nach Bestätigung löschen. Offene Fänge schützen.
+  Der erste Rufer zählt bei SOS nicht. Bereits gezählte Begegnungen
+  bei Rückkehr zur selben Jagd nicht erneut zählen. Bei unklarer
+  Zuordnung nachfragen. Frühere Phasen bei der ursprünglichen Jagd
+  belassen. Die aktive Jagd kann im Kampf abgebrochen werden.
+  Zählerstände von 0 in der Archivansicht ausblenden. Die Werte
+  bleiben bearbeitbar. Die Uhrzeit 00:00 bleibt sichtbar.
+  SNF6 und TXT beibehalten. Manager 0.7.0 akzeptiert die ZIP für
+  die Installation. Sein SNF6-Import benötigt eine Anpassung.
+  Acht Testsuiten in beiden ARM-Simulationen bestanden. Die neue
+  Fassung ist auf echter Hardware noch ungetestet.
+
+0.6.4 – Gerätefilter im Archiv
+  Bei eingeklappter Tastatur zwischen allen Funden, Funden ohne
+  Gerätenamen und einzelnen Geräten wechseln. Die Geräteauswahl
+  lässt sich mit Suche, Edition, Methode und Phasenfilter kombinieren.
+  Das Archivformat bleibt kompatibel mit SH SD-Karten Manager 0.6.0.
+  Die Geräteauswahl wurde in beiden Spielsimulationen geprüft.
+
+0.6.3 – Gemeinsames Archiv mit dem SH SD-Karten Manager ab 0.5.1
+  SNF6 und SHINYHELFER-ARCHIV-6 speichern unbekannte Zähler und
+  getrennte Zeitangaben. Die Archivansicht lässt unbekannte Angaben
+  aus. X wechselt beim Bearbeiten eines Zählers zwischen einer Zahl
+  und UNBEKANNT. Bei Datum und Uhrzeit lassen sich beide Angaben
+  einzeln ändern. Der Phasenfilter erkennt Funde ohne Phasennummer.
+  Der Manager übernimmt das vollständige Gesamtarchiv, ergänzt neue
+  Funde und berücksichtigt Änderungen und Löschungen. Alte Archive
+  bleiben lesbar. Beide Editionen wurden in der ARM-Simulation geprüft.
+  Hardwaretest mit Manager 0.5.2 auf sechs Geräten bestätigt. US und
+  UM zeigen jeweils 35 Funde und blenden unbekannte Angaben aus.
+  Eine bekannte Null bleibt sichtbar.
+
+0.6.2 – Fangzuordnung, offene Funde und Softreset-Schutz
+  Erster SOS-Rufer bei manueller Jagd und Auto als Zufallsfund.
+  Helfer behalten ihre Rolle. Bei unklarer Zuordnung die Rolle
+  auf dem Touchscreen auswählen. Bei Wildjagden zählt der erste
+  Gegner. Gleichartige Helfer können Zielfunde sein, andersartige
+  Helfer werden als Zufallsfund angeboten.
+  Zufallsfunde für Legenden, Ultrabestien und statische Begegnungen
+  ergänzt. Statische Ziele anhand des Orts prüfen. Ditto 2 bis 5
+  in Konikoni manuell unterscheiden. Zielwechsel im Kampf sperren.
+  Offene Zielfänge einzeln sichern und in Fangreihenfolge anbieten.
+  Offene Zusatzfunde und Auto-Suche nach Neustart wieder laden.
+  Pausierte Ballzählung kenntlich machen und Korrektur ermöglichen.
+  Fangdaten normaler Fänge beim nächsten Kampf zurücksetzen.
+  Bei Reaktivierung höhere Stände erhalten. Archivabschluss und
+  Reaktivierung mit einer Wiederanlaufdatei absichern. Bei Fehlern
+  die Fund-ID prüfen und den Vorgang gegebenenfalls abschließen.
+  Schutz auf L + R + START und L + R + SELECT erweitert. Die
+  Kombinationen sind unabhängig vom Remapping geschützt.
+  Archivformat 5 beibehalten, neue Kategorien für Zufallsfunde
+  im Windows-Editor vorgemerkt. ARM-Build, ZIP und lokale Simulation
+  beider Editionen geprüft. Hardwaretests offen.
+
+0.6.1 – Zufallsfunde
+  Bestätigte Shiny-Fänge außerhalb einer Jagd können per JA/NEIN
+  archiviert werden. Bei SOS-Auto bleibt die Suche nach dem nächsten
+  Helfer aktiv. Bei mehreren Gegnern zählt der zugeordnete Fang.
+  Im Archiv steht ZUFALLSFUND statt der drei Zählerzeilen.
+  Ballzahl, Fundort, Geschlecht, Zeitpunkt und Herkunft übernehmen.
+  Die Ballzahl ist bearbeitbar. Die Jagd lässt sich nicht reaktivieren.
+  Beim ersten gespeicherten oder importierten Zufallsfund das Archiv
+  auf Format 5 umstellen. Ältere Dateien bleiben lesbar. Die nötige
+  Anpassung des Windows-Editors ist separat vorgemerkt.
+  ARM-Build, ZIP und lokale Simulation beider Editionen einschließlich
+  Speicherversuch nach Fehler, SOS-Zuordnung und TXT-Import geprüft.
+  Hardwaretests offen.
+
+0.6 – Gemeinsame Archivansicht für beide Editionen
+  Aus beiden Titelordnern lesen und fremde Einträge schreibschützen.
+  Über den Touchscreen zwischen beiden Editionen und dem eigenen
+  Archiv wechseln. Doppelte Fund-IDs mit Vorrang für das eigene
+  Archiv anzeigen. Import, Export und Sicherung bleiben lokal.
+  Archiv mit rechtsbündigen Werten, einheitlichen Einzügen und
+  Position in der Trefferliste. Tastenlegende auf dem Touchscreen.
+  Suchbegriff und Trefferzahl bei eingeklappter Tastatur anzeigen.
+  Die Suche lässt sich per Tipp leeren. OK in Ziel- und Archivsuche,
+  OK und Leertaste für Exportdateinamen und Gerätenamen ergänzt.
+  Tatsächlichen Exportnamen einschließlich Nummer und .txt anzeigen.
+  Cap-Pikachu-Hinweise in Großbuchstaben.
+  ARM-Build, ZIP und lokale Simulation für beide Editionen geprüft.
+  Hardwaretests offen. Editor 2.0.1 benötigt eine Anpassung für
+  Gerätenamen mit Leerzeichen. Die Änderung ist separat vorgemerkt.
+
+0.5.9 – Fundorte, Fangdaten und Archiv
+  Editionen getrennt in Archiv, Sicherungen, Export, Import,
+  Jagden und Einstellungen organisieren. Bestehende Dateien beim
+  ersten Start verschieben und die Migration bei Bedarf fortsetzen.
+  Ortsabfrage auch bei geschlossenem Menü und während des Kampfs.
+  Fangzeit, Ort, Begegnungsstand, Multihunt-Stand und Ballzahl
+  beim Fang speichern. Noch offene Shiny-Fänge im Hauptmenü
+  anzeigen und beim Zielwechsel nach der Archivierung fragen.
+  Das Archiv öffnet regulär bei Eintrag 1, direkt nach dem Fund
+  beim neuen Eintrag. Neue DAT- und TXT-Formate mit Fundort,
+  ältere Formate lesbar. Windows-Archiv-Editor 2.0.1 angepasst.
+  ARM-Build, ZIP, simulierte Dateisystem- und Menütests für beide
+  Editionen und Windows-Editor geprüft. Hardwaretests offen.
+
+0.5.8 – Cap-Pikachu auf dem aktuellen Spielstand
+  Unter Geschenke steht bei gültigen Trainerdaten in einer Zeile
+  „Auf diesem Spielstand Shinyhuntbar“ oder „Auf diesem Spielstand
+  Shinylocked“. Die Testanzeige zur Lesbarkeit entfällt. Bei
+  ungültigen oder unlesbaren Daten entfällt die Shiny-Aussage.
+  ARM-Build, Textauswahl, Zeilenbreiten und ZIP geprüft.
+  Hardwaretests offen.
+
+0.5.7 – SOS-Warnungen, Teamhinweise und Cap-Pikachu
+  1-AP-Popup korrigiert, gegnerische AP und Diagnosezeilen aus
+  dem Y-Menü entfernt. SOS-Warnungen mit Art, Form, Identität
+  und Kampfplatz einzeln zwischenspeichern. Bei identischen
+  Gegnern Hinweis ohne unbestätigte Bildschirmseite.
+  Teamhinweise bei fünf Ultrapforten-Legenden und Hinweise zur
+  Wirkung des Schillerpins unter Statisch - Alpha ergänzt.
+  Cap-Pikachu: Trainerdaten intern auswerten. Nur 0.5.7 zeigt
+  den Lesestatus. Optionen und Pfeil um 12 Pixel eingerückt.
+  ARM-Build, ZIP und isolierte Tests erfolgreich.
+  Checkliste 0.5.7 bis auf den SOS-Test bestätigt.
+
+0.5.6 – AP-Warner und Anzeige der gegnerischen AP
+  Aktiven Attackensatz für die AP-Summe verwenden. Basiswerte
+  nur als Ersatz bei fehlendem aktivem Satz berücksichtigen.
+  Beide AP-Verbrauchsroutinen überwachen, Codeänderungen über
+  Lumas Cache-Dienste synchronisieren und erkannte Gegner bei
+  Bildschirmaktualisierungen weiter prüfen.
+  Im Y-Untermenü je Gegner Gesamt-AP, vier Einzelwerte, beide
+  Summen, verwendeten Satz und Status der zwei Abgriffe anzeigen.
+  ARM-Build, ZIP und isolierte AP-Simulation erfolgreich.
+  In Ultra Mond bei Ditto mit aktivem Shiny-Soundfilter bestätigt.
+
+0.5.5 – 1-AP-Warner, Reißaus und Hauptmenü
+  AP-Abgriff beim ersten erkannten Kampfkontext einrichten und
+  kontrollieren. Bis zur ersten bestätigten Meldung nach dem
+  AP-Abzug die erkannten Gegner zusätzlich pro Bildschirmupdate
+  prüfen. Popup und ELV1_BELL bei genau 1 AP je Gegner getrennt
+  auslösen. Warnungen und ausstehende Töne beim Kampfwechsel leeren.
+  Bei Reißlaus in Static die Reißaus-Bedingung erklären.
+  AKKU: XX% anzeigen, Optionen mit dem Jagdziel ausrichten und
+  den Abstand zum aktuellen Ort vergrößern.
+  Gemeinsamer ARM-Build, ZIP und isolierte AP-Logik geprüft.
+  Hardwaretests für beide Editionen stehen aus.
+
+0.5.4 – Hauptmenü, Akkuanzeige und Zählernavigation
+  Jagdziel, Zähler und Optionen einheitlich einrücken. Dynamischen
+  aktuellen Ort linksbündig beibehalten, zusätzliche Static-Ortszeile
+  entfernen. Akku-Prozentwert nur im Hauptmenü aus dem MCU lesen,
+  alle fünf Sekunden aktualisieren und fehlenden Zugriff kennzeichnen.
+  Doppelte Bedienhinweise in Tooltips entfernen, Y-Verzweifler-Hinweis
+  und Multihunt-Übernahmepfad erhalten. B aus der einzelnen
+  Zählerbearbeitung führt mit unverändertem Stand und markiertem
+  Zähler in die Auswahl zurück.
+  Gemeinsamer ARM-Build für Ultrasonne und Ultramond erfolgreich.
+  Neue Funktionen auf echter Hardware noch ungetestet.
+
+0.5.3 – Dauerhafte Fangdaten, Jagdwechsel und Anzeige
+  Modus EINZEL/MULTI, Multiplier und Gerätenummer als letzte
+  verwendete Vorgaben speichern; erhaltene Hunts laden ihre Stände.
+  Beim Abbrechen einer Hunt zwischen Kurzliste und dauerhaftem
+  Löschen mit Bestätigung wählen.
+  Bestätigten Zielfang, Ballzahl und tatsächliches Geschlecht je
+  Hunt in .cat-Dateien speichern und nach Neustart wieder laden.
+  Manuelle Fangballkorrektur dauerhaft übernehmen; Fangstatus nach
+  Archivierung entfernen. Spielinternen Geschlechts-Getter beider
+  Editionen geprüft und eingebunden. Ballzahl 0 ausblenden.
+  Frühen Shiny-Sound und Popup unabhängig und jagdübergreifend
+  speichern. Standübernahme ohne Vorschau und mit Touch-OK.
+  Warnton-Tooltip angepasst und Persistenzpfad geprüft.
+  Aktueller Ort im Hauptmenü. Archiv- und TXT-Format unverändert.
+  Hardwarestatus: neue Funktionen noch ungetestet.
+
+0.5.2 – Archivoptionen, Fangzuordnung und vollständige Ultrapforten-Auswahl
+  Archivoptionen nach den Bereichen Daten des Pokémon und Allgemein
+  gegliedert, Menüeinträge neu angeordnet und Archivexport umbenannt.
+  Geschlecht nur bei männlichen/weiblichen Angaben anzeigen; fehlende
+  Funddaten und Gerätenamen im Archiv dynamisch ausblenden.
+  Fangballzahl erst nach Zuordnung zum tatsächlich gefangenen Ziel
+  archivieren; Phasenfund mit eigener Fangballzahl. Transfer vor oder
+  nach dem Animationsereignis berücksichtigen. Manueller Ballwert
+  bleibt nach erkanntem Zielfang korrigierbar.
+  Beide Editionen zeigen alle 37 Ultrapforten-Legenden und 7 Bestien,
+  alphabetisch, mit Hinweisen und Auswahlbeschränkung für Exklusive.
+  Seitenanzeige in mehrseitigen Ziel- und Standortlisten ergänzt.
+  Archiv- und TXT-Dateiformate unverändert.
+  Hardwarestatus: neue Funktionen noch ungetestet.
+
+0.5.1 – Multihunt-Menü, erweiterte AP-Warnung und geräteübergreifendes Archiv per TXT
+  Zählmodus EINZEL/MULTI mit eigener Auswahl und Standübernahme.
+  Gemeinsamer Stand, lokaler Stand und individuelle Versuchsnummer
+  sind in der Vorschau unterscheidbar. Multiplier und Gerätenummer
+  können ohne automatischen Standdialog gewechselt werden.
+  Zirkuläre Menünavigation und überarbeitete Hilfetexte.
+  Geschenk-Abholorte und der Name Cap-Pikachu ergänzt.
+  Separater 1-AP-Warner mit Original-Warnton ELV1_BELL, über Y erreichbar.
+  Archiv mit Fund-IDs, Datum, Edition und frei vergebbarem Gerätenamen.
+  Benannte TXT-Exporte und Mehrdateien-Import mit Dublettenprüfung,
+  Vorschau, Fehlerbericht und Sicherungen.
+  Automatische Sicherung des Archivs nach regulärem oder Phasenfund.
+  Hardwarestatus: neue Funktionen noch ungetestet.
+
+0.5.0 – Wechsel zwischen MULTI und EINZELN
+  Modus, Gerätenummer und Berechnungsbasis werden pro Jagd gespeichert.
+  Beim Moduswechsel oder einer geänderten Gerätezahl lässt sich der
+  gemeinsame Stand mit Touch-Ziffernblock oder in Schritten von 1 und 50
+  übernehmen. Die Vorschau zeigt den nächsten Versuch dieses Geräts.
+  Teilrunden werden über die manuelle Standübernahme berücksichtigt.
+  In EINZELN wächst der gemeinsame Stand einer begonnenen Multihunt
+  pro Begegnung um eins. Aktuelle Hunt zeigt den Begegnungszähler des
+  gewählten Modus. Ball-, SOS- und Phasenzähler bleiben verfügbar.
+  Multihunt steht über Shiny-Popup. Die Zahlenwahl läuft zyklisch.
+  Auf dem New 3DS XL verschwand eine SD-Meldung zur Verzweifler-Warnung
+  nach dem Umschalten. Die Einstellung blieb nach Softreset erhalten.
+  Für die neue Multihunt-Logik liegt noch keine Hardwarebestätigung vor.
+
+0.4.27 – Multihunt von links nach rechts nummeriert
+  Ab der ersten Begegnung gilt (Begegnungen minus 1) mal Multiplier
+  plus Gerätenummer. Vorher steht 0. Die Gerätenummer ist auf den
+  Multiplier begrenzt. Das Menü zeigt ein Beispiel für sechs Geräte.
+  Bereits archivierte Multi-Werte behalten ihren ursprünglichen Stand.
+
+0.4.26 – Multihunt und eingeklappte Archiv-Tastatur
+  Multihunt-Schalter, Multiplier und Gerätenummer kommen ins Menü.
+  Multi-Begegnungen lassen sich in der aktiven Jagd, in der Kurzliste
+  und im Archiv bearbeiten. Der TXT-Export enthält den Wert. Beim
+  ersten archivierten Multi-Wert wird das Archivformat erweitert.
+  Die Archiv-Tastatur startet eingeklappt. Y öffnet und schließt sie.
+
+0.4.25 – Zuverlässigerer Softreset und neue Archivbedienung
+  Kurze Reset-Eingaben werden zusätzlich ausgewertet und das Signal
+  bleibt über mehrere Eingabeaufrufe aktiv. Auf Old 3DS und Old 3DS XL
+  reagierte die Taste im Wiederholungstest beim ersten Druck. Hoch + B
+  und der Softreset-Schutz wurden ebenfalls bestätigt.
+  Y schaltet die Archiv-Tastatur um. TXT exportieren steht unter
+  A → Optionen. Das Glückwunschfenster erhält Vorrang vor der Tastatur.
+  Fundort-, Editions- und Entwicklungshinweise wurden erweitert.
+
+0.4.24 – Gemeinsame Fassung für Ultrasonne und Ultramond
+  Dieselbe 3GX erkennt beim Start die Edition. Begegnungsdaten,
+  Jagdstände, Kurzlisten und Archive bleiben editionsbezogen.
+  Spielstart, Jagddaten, Ton, Zählen über Softresets, Standortlisten,
+  exklusive Ziele und HOME-Rückkehr wurden in beiden Editionen bestätigt.
+
+0.4.23 – Separate Ultrasonne-Testfassung
+  Die Ultramond-Fassung wurde auf Ultrasonne 1.0 übertragen.
+  Programmadressen, Standortdaten und exklusive Ziele wurden angepasst.
+  Beide Testchecklisten in Ultrasonne wurden auf Hardware bestätigt.
+
+0.4.23 – Archivfilter und tabellarische Ziele für Ultramond
+  Das Archiv filtert nach Name, Jagdmethode und Phasen-Shinys. Legenden,
+  Ultrabestien und Geschenke erhielten tabellarische Listen. Statisch –
+  Alpha gliedert sich in Starter, Static und Geschenke. Formnamen,
+  Pokémon-Resort-Texte und ortsgebundene Entwicklungen wurden überarbeitet.
+
+0.4.22 – Mehr Geschenkziele und Fundortdetails
+  Starter und weitere Geschenkvarianten wurden zur Alpha-Auswahl
+  hinzugefügt. Editionskürzel, Fundortabstände und zusammenhängende
+  SOS-Hinweise wurden überarbeitet. Die Ortsliste benennt ihre Umgebung.
+
+0.4.21 – Übersichtlichere manuelle Pokémon-Auswahl
+  Wild- und SOS-Suche unterscheiden auswählbare Ziele und Hinweise.
+  Namensanfänge werden bevorzugt. Fundorte, Editionsangaben sowie
+  Entwicklungs- und Transferwege wurden ergänzt. Die Darstellung
+  von Phasenfunden im Archiv wurde angepasst.
+
+0.4.20b – Fundorte und Hinweise bei kurzen Suchbegriffen
+  Wild- und SOS-Suche geben zusätzliche Hinweise auf Erhaltungswege.
+  Meldungen bei fehlendem Vorkommen beziehen sich auf Route oder Ort.
+
+0.4.20a – Erweiterte Suchhinweise
+  Kurze Eingaben wie PIK oder RAIC liefern auch Hinweise zu Arten,
+  die in der gewählten Methode fehlen.
+
+0.4.20 – Phasenzähler und Geschlechtsanzeige
+  Der Phasenzähler ist bei Wild- und SOS-Jagden bearbeitbar. Das
+  Zielgeschlecht steht neben dem Pokémon-Namen. Hinweise nennen
+  bei Bedarf die passende Zielkategorie oder den fehlenden Fundort.
+
+0.4.19a – Geschlecht und Phasen im Archiv
+  Das Archiv zeigt das Geschlecht neben dem Namen und die
+  Phasennummer über den Begegnungen.
+
+0.4.19 – Phasen-Shinys und geschlechtsspezifische Ziele
+  Abweichende Shinys zählen als eigene Phase. Nach einem Fang kann die
+  Touch-Abfrage den Fund archivieren. Die örtliche Auswahlliste kommt
+  ohne Touch-Tastatur aus. Das Archiv blättert zyklisch. Die Zuordnung
+  beim Fang eines SOS-Phasen-Shinys bleibt als Hardwaretest offen.
+
+0.4.18b – Manuelle Suche und Standortliste getrennt
+  Wilde Pokémon und SOS bieten Auto-Ziel und die allgemeine manuelle
+  Suche über der örtlichen Pokémon-Tabelle.
+
+0.4.18a – Standortlisten und Geschlechtswahl
+  Der aktuelle Spielort bestimmt die örtlichen Listen für Wild und SOS.
+  Die SOS-Tabelle zeigt Quereinsteiger samt Rufern. Bei geeigneten
+  Zielen lässt sich das gesuchte Geschlecht wählen.
+
+0.4.18 – Wilde Pokémon, Statisch und Ultrapforten-Untermenü
+  Wilde Pokémon zählen die regulären Wildkämpfe der Jagd. Die feste
+  Begegnungsauswahl zeigt Fundorte und bekannte Shiny-Sperren. Unter
+  Ultrapforte sind Legenden und Ultrabestien getrennt auswählbar.
+  Die Geschenkzählung bleibt Alpha.
+
+0.4.17 – Aktuelle Hunt, Kurzliste und Fundabschluss
+  Die Jagdoptionen erhielten ein eigenes Untermenü. Auto-Ziel legt eine
+  laufende Jagd in der Kurzliste ab und zeigt den Suchstatus. Kurzliste
+  und Archiv wurden neu angeordnet. Die SOS-Kette lässt sich in
+  Zehnerschritten ändern. Ein kurzes Fenster bestätigt archivierte Funde.
+
+0.4.16 – Auto-Ziel, SOS-Kettenkorrektur und Tooltips
+  Aktuelle Hunt zeigt beim Warten auf Auto-Ziel den Hinweis für Legenden
+  und Ultrabestien oder SOS. Die bisherige Jagd bleibt dabei mit ihren
+  Bedienelementen sichtbar. Bei laufender SOS-Jagd lässt sich die Kette
+  im Kampf ändern. Hoch/Runter ändern um 1, Links/Rechts um 100.
+  Verzweifler-Warnung rückt vor Shinys erzwingen. Der Softreset-Abschnitt
+  wurde ausgerichtet und die Hilfetexte wurden überarbeitet. TXT-Export,
+  Tooltips und Ausrichtung sind auf Hardware bestätigt.
+
+0.4.15 – SOS-Schutz, Testmodus-Hinweis und TXT-Export
+  Der Softreset-Schutz fragt bei aktiver SOS-Jagd im Kampf ab Kettenstand
+  1 auch ohne Shiny nach. Die Abfrage nennt die Kette oder das erkannte
+  Shiny. Die Tastenbelegung und beide Schalter stehen nun direkt unter
+  Erweiterte Einstellungen. Der Hauptbildschirm meldet TESTMODUS AKTIV.
+  Die Bestätigung für Shinys erzwingen erhielt den Satz „Alle neuen
+  Begegnungen werden shiny sein.“ Archiv, aktuelle Hunt und Kurzliste
+  lassen sich mit Y in der Archivübersicht als jagdexport.txt exportieren.
+  SOS-Schutz, Menüabschnitt, Testmodusanzeige und Satz wurden bestätigt.
+  Der Export wurde später mit 0.4.16 auf Hardware bestätigt.
+
+0.4.14 – Softreset über eine Einzeltaste mit Shiny-Schutz
+  Wählbare Reset-Taste, Remapping und Shiny-Schutz mit gespeicherten
+  Einstellungen. Bei erkanntem gegnerischem Shiny verlangt der Schutz
+  für die belegte Taste eine Touch-Bestätigung. Remapping, Speicherung,
+  Hoch + B und Schutz beim Shiny-SOS-Helfer sind bestätigt. Die
+  Bestätigung zur Reaktivierung erscheint wieder in der Archivansicht.
+
+0.4.13 – Zielmenü und Anzeige der aktuellen Jagd
+  Keine laufende Hunt erscheint eingerückt. Das Zielmenü erhielt einen
+  Abstand vor der Kurzliste und den Namen Legenden und Ultrabestien.
+  Die aktuelle Jagd unterscheidet Legende und Ultrabestie. Diese Fassung
+  zeigte die Archiv-Reaktivierung auf einer eigenen Bestätigungsseite.
+
+0.4.12 – Archiv-Reaktivierung und Sicherheitsschalter
+  Die Jagdmethode erscheint im Archiv. Als nicht gefunden markieren
+  verschiebt einen Fund nach Bestätigung zurück in die Kurzliste.
+  Methode, Form und Begegnungsstand bleiben erhalten. Bei voller Liste
+  nennt die Bestätigung den ältesten Eintrag, der weicht. Der Hinweis
+  wurde bei einem erneuten Test bestätigt. Shinys erzwingen erhielt
+  eine Abfrage mit NEIN als Vorauswahl. Die Verzweifler-Warnung erhielt
+  einen gespeicherten AN/AUS-Schalter mit Standard AUS.
+
+0.4.11 – Shiny-Ton bei der Fangsequenz korrigiert
+  Der versehentlich weitergeleitete Glitzerton beim Einsaugen in den
+  Ball wird im betroffenen Abschnitt der Fangsequenz unterdrückt.
+  Der reguläre und der frühe Shiny-Ton blieben im Hardwaretest hörbar.
+
+0.4.10 – Sounddiagnose für Ballwürfe
+  Eine Testansicht protokollierte im Speicher weitergeleitete und
+  blockierte Soundstarts während der Fangsequenz. Der Hardwaretest
+  identifizierte den Glitzerton anhand der Sound-ID 0x01000238.
+
+0.4.9 – Verzweifler-Warnung und Menübereinigung
+  Bei gegnerischem Verzweifler erscheint eine Rückstoßwarnung mit X
+  oder OK zum Schließen. Die Warnung wurde auf Hardware bestätigt.
+  Zählerstand ändern wird ohne aktive Jagd ausgeblendet. In SOS-Jagden
+  steht die Kette zwischen Begegnungen und Bällen. Der damalige
+  Fangton-Fix ließ den Glitzerton beim Einsaugen noch passieren.
+
+0.4.8 – SOS-Kettenzähler
+  Jeder erfolgreiche Hilferuf erhöht die Kette. Bei passender Art und
+  Form steigt auch der gespeicherte Begegnungsstand. Die Kette läuft
+  beim Ruferwechsel weiter und endet mit dem Kampf. Begegnungen
+  mitzählen pausiert auch die Kette. Das Hauptmenü und die Abstände
+  in Ziel und Archiv wurden überarbeitet.
+
+0.4.7 – Ballwürfe und neue Jagden korrigiert
+  Die Ballzählung nutzt die Fangsequenz und zählt bestätigte Würfe
+  jeweils einmal. Ohne Fang fällt die Ballzahl nach Kampfende auf 0.
+  Die bestätigte Ballzahl eines Fangs bleibt fürs Archiv verfügbar.
+  Gelöschte Kurzlisten-Jagden verlieren ihren Begegnungsstand.
+  Auto-Ziel zählt den ersten Treffer einer neuen Jagd sofort mit.
+  Ballwürfe, Archivierung und Neustartverhalten wurden bestätigt.
+
+0.4.6 – Kurzlisten- und Archivoptionen
+  Jagden lassen sich abbrechen und mit ihrem Begegnungsstand aus der
+  Kurzliste fortsetzen. Die Kurzliste erhielt ein Optionsmenü zum
+  Fortsetzen, Bearbeiten und Löschen. Das Archiv erhielt eine neue
+  Anzeigeabfolge und Bearbeitung der Ballzahl. Der erste Korrekturversuch
+  für doppelt gezählte Würfe blieb im Hardwaretest wirkungslos.
+
+0.4.5 – Ballzähler, Kurzliste und Zählschalter
+  Pokéball-Zähler pro Kampf mit Archivwert und manueller Korrektur.
+  Begegnungen können in Einerschritten und Hunderterschritten korrigiert
+  werden. Kurzliste für bis zu sechs Jagden. Das Archivieren beendet
+  die aktuelle Jagd. Begegnungen mitzählen pausiert Begegnungen und
+  Ballwürfe und bleibt nach einem Softreset erhalten.
+
+0.4.4 – HOME-Testfassung
+  Der Loader-Ereignisthread wurde für den HOME-Wechsel angepasst.
+  HOME und Rückkehr ins Spiel waren auf Old Nintendo 3DS und Old
+  Nintendo 3DS XL möglich. Beim vollständigen Schließen konnte Luma
+  weiterhin einen Neustart verlangen.
+
+0.4.3 – Shiny-Hinweise über Softresets
+  Shiny-Popup und Früher Shiny-Sound behalten bei Legenden-Jagden ihre
+  jeweilige Einstellung. Die Werte werden in legenden-hinweise.dat im
+  Datenordner Shinyhelfer gespeichert. SOS und Geschenke verwenden
+  separate Einstellungen für die laufende Sitzung. Shinys erzwingen
+  startet weiterhin auf AUS. Die Speicherung wurde später auf Hardware bestätigt.
+
+0.4.2 – Frühe Shiny-Hinweise
+  Frühe Shiny-Erkennung beim Aufbau wilder Kämpfe und bei der
+  SOS-Helferauswahl. Neues Menü „Erweiterte Einstellungen“ mit
+  Shiny-Popup, Früher Shiny-Sound und dem dorthin verschobenen Schalter
+  „Shinys erzwingen“. Der frühe Ton spielt den Original-Glitzerton
+  zusätzlich ab. „Aktuelle Hunt“ und überarbeitete Hilfetexte ergänzt.
+  Der Nutzer bestätigte die Fassung mit frühem und regulärem Glitzerton.
+
+0.4.1 – QWERTZ, Ultrabestien und Hilfetexte
+  Deutsche Touch-Tastatur mit Ä, Ü und ß. Die Suche versteht auch AE,
+  UE und SS. Sieben Ultrapforten-Ultrabestien kamen in die Legendenliste.
+  „Geschenke - Alpha“ erhielt eine eigene Zeile „Geschenk:“ für die
+  Auswahl. Hilfetexte erklären den jeweils markierten Menüpunkt auf
+  dem unteren Bildschirm. Während der Namenssuche steht dort die Tastatur.
+
+0.4.0 – Jagdmethoden, SOS-Zielwahl und Touchsuche
+  Unter „Ziel“ lassen sich Legenden, SOS und Geschenke auswählen.
+  SOS erhielt manuelle Auswahl und Auto-Ziel für neue Helfer. Die Liste
+  enthält 807 Arten bis einschließlich Generation 7 sowie Alola-Formen.
+  Legenden und SOS bekamen eine Touch-Tastatur für die Namenssuche.
+  Hauptmenü und Archiv verwenden die aktive Methode und ihren Zählerstand.
+  Vorhandene Legendenstände und der Alola-Rattikarl-Stand werden übernommen.
+  Typ:Null und Venicro kamen als manuell wählbare Geschenkziele hinzu.
+  Die Geschenkzählung bei Übergabe ins Team oder in die Box bleibt Alpha.
+
+0.3.9 – SOS-Zähler über die Auswahlroutine
+  Erfolgreiche SOS-Auslosungen werden direkt ausgewertet. Für
+  Alola-Rattikarl zählen nur Art 20 und Form 1. Die Nummern verschwanden
+  aus der Menüanzeige. Der Hardwaretest bestätigte die Zählung bei
+  erschienenen Helfern, bei erfolglosen Rufen und beim Ruferwechsel.
+  Auch der Original-Glitzerton eines erzwungenen Shiny-Helfers war hörbar.
+
+0.3.8 – Diagnose für ausgeloste SOS-Helfer
+  Die Diagnose zeigte Art und Form erfolgreicher Kandidaten und
+  unterschied mehrere Gründe für die abgelehnte Hook-Installation.
+  Im Hardwaretest wurden beide Kandidaten erkannt. Der bisherige
+  Ergebnis-Hook zählte nur den zweiten sichtbaren Helfer.
+
+0.3.7 – Suche im geladenen Kampfmodul
+  Der Einstieg für SOS-Ergebnisse wurde zusätzlich im geladenen
+  Kampfmodul gesucht. Neue Anzeige für Hook-Status und Auslosungen.
+  Im Hardwaretest stiegen die Auslosungen, der Ergebnis-Hook blieb
+  wirkungslos.
+
+0.3.6 – Erster SOS-Test für Alola-Rattikarl
+  Separater SOS-Zähler mit Speicherung in sos020-1.dat. Der Test
+  setzte am vermuteten Erfolgszweig des Kampfmoduls an und zeigte
+  Art und Form zur Diagnose. Dieser Einstieg zählte im ersten
+  Hardwaretest noch keinen Helfer. „Position“ entfiel aus der Legendenliste.
+
+0.3.5 – Eigenes Datenverzeichnis und Archivbearbeitung
+  Zähler, Zielauswahl und Archiv wurden in den Unterordner Shinyhelfer
+  übernommen. Vorhandene gleichnamige Zieldateien bleiben erhalten.
+  Im Archiv können Begegnungszahlen korrigiert und einzelne Funde nach
+  Bestätigung gelöscht werden. archiv.bak sichert den vorherigen Stand.
+  Auto-Ziel und manuelle Zielauswahl bekamen getrennte Menüeinträge.
+  Datenübernahme, Bearbeiten und Löschen wurden auf Hardware bestätigt.
+
+0.3.4 – Shiny-Funde und Archiv
+  „Shiny gefunden“ speichert nach manueller Bestätigung Art und damalige
+  Begegnungszahl in archiv.dat. Mehrere Funde derselben Art erhalten
+  eigene Einträge. Der aktive Jagdzähler läuft unabhängig vom Archiv.
+  Der Nutzer bestätigte die Eintragung mit dem aktuellen Stand.
+
+0.3.3 – Neuer Name und Auto-Ziel
+  Umbenennung in „Ultra Mond – Shinyhelfer“. Auto-Ziel übernimmt einmalig
+  den nächsten Gegner aus der Legendenliste, zählt ihn mit und schaltet
+  sich aus. „Aktuelle Zählung“ ersetzte die Art-ID-Anzeige und steht über
+  der Begegnungszahl. Auto-Ziel wurde anschließend in 0.3.4 bestätigt.
+
+0.3.2 – Legenden-Zielwahl mit getrennten Ständen
+  Manuelle Zielwahl für Ultrapforten-Legenden. Das aktive Ziel wird
+  in ziel.dat gespeichert, jede Art behält ihren eigenen Zählerstand.
+  Die bestehende arktos.dat wird weiterverwendet. Der Nutzer bestätigte
+  das Zählen und Wiederfinden des Stands nach Zielwechseln.
+
+0.3.1 – Eingabesperre, 10er-Schritte und stummes Opening
+  Links und Rechts ändern den Zähler um 10, Hoch und Runter um 1.
+  Bei aktivem Filter wird auch das Opening stumm. Das geöffnete Menü
+  fängt Spieleingaben ab. Die drei Änderungen wurden bestätigt.
+
+0.3.0 – Zähler speichern und korrigieren
+  Der Arktos-Zähler wird nach jeder gezählten Begegnung in arktos.dat
+  auf der SD-Karte gespeichert. „Zählerstand ändern“ erhielt Einerschritte
+  und zunächst Hunderterschritte. „Nur Shiny-Sound“ startet auf AN,
+  „Shinys erzwingen“ auf AUS. Der Nutzer bestätigte die Speicherung
+  über einen Softreset und das Weiterzählen von 7 auf 8.
+
+0.2.9 – Steuerkreuz-Navigation
+  Hoch und Runter wählen den Eintrag, A schaltet ihn um, B schließt
+  das Menü. Vier Ton-Diagnoseanzeigen wurden entfernt. Die Bedienung
+  wurde auf Hardware bestätigt.
+
+0.2.8 – Erster Begegnungszähler
+  Arktos war festes Testziel. Das Plugin liest die Art des ersten
+  wilden Gegners beim Kampfaufbau. Der Zähler lag zunächst im
+  Arbeitsspeicher. Der Nutzer bestätigte einen Anstieg bei Arktos.
+
+0.2.7 – Stumme Musikübergänge
+  Der Musikfilter greift auch beim Einstellen des Pegels der beiden
+  Musikplayer ein. Dadurch sollte der kurze Musikeinsatz beim
+  Szenenwechsel entfallen. Der Nutzer bestätigte die Fassung.
+
+0.2.6 – Optionaler Schalter „Shinys erzwingen“
+  Der aus dem separaten 100-Prozent-Test bekannte Spielcode wurde
+  über X zur Laufzeit umschaltbar. Der Hardwaretest bestätigte
+  Ultrapforten-Legenden, SOS-Helfer und Grasbegegnungen sowie die
+  Rückkehr zu normalen Begegnungen nach dem Ausschalten.
+
+0.2.5 – Hintergrund- und Kampfmusik
+  Der Tonfilter wurde um die beiden Musikplayer ergänzt.
+  Auf Hardware verstummten Musik und Effekte bei AN und kehrten
+  bei AUS zurück. Der Original-Glitzerton blieb hörbar.
+
+0.2.4 – Soundstarts blockieren
+  Der Filter blockierte normale Sounds an einem Wiedergabeeinstieg
+  und ließ die Original-Shiny-ID durch. Schritte und Pokémon-Rufe
+  verstummten im Hardwaretest. Hintergrundmusik war noch hörbar.
+
+0.2.3 – Laufzeitdiagnose des Tonfilters
+  Neue Zähler für Sound-, Pegel- und Shiny-Aufrufe. Der Hardwaretest
+  zeigte, dass Soundstarts und Pegelaufrufe erfasst wurden, obwohl
+  die getesteten Geräusche unverändert hörbar blieben.
+
+0.2.2 – Anzeige des Tonschalters korrigiert
+  Das Menü zeigte jetzt den Schalterstatus AN/AUS. Die Bedienung
+  funktionierte auf Hardware, die Stummschaltung noch nicht.
+
+0.2.1 – Erster Tonschalter für die eigene Anzeige
+  Zwei Soundpfade erhielten einen experimentellen Pegelfilter.
+  Ein Fehler im Build ließ den alten Text „Anzeigetest“ stehen,
+  obwohl der Umschaltcode bereits eingebaut war.
+
+0.2.0 – Eigenständiger Anzeigetest
+  Eigener Anzeige- und Eingabepfad nach Analyse von PokeReader.
+  Ultra Mond startete auf Hardware und Hoch + B blendete die Anzeige
+  zuverlässig ein und aus. Die Spielfunktionen folgten separat.
+
+0.1.3 – Zweite Startdiagnose
+  Die Anzeige-Callbacks griffen direkt auf ihren Hook-Kontext zu.
+  Der Hardwareabsturz blieb. Der Dump wies weiter auf die Suche
+  nach dem Hook-Wrapper im CTRPluginFramework.
+
+0.1.2 – Erste Startdiagnose
+  Auf ein reines Menü reduziert. Der Absturz war auch ohne Audio-Hooks
+  reproduzierbar. Der Dump führte zur Anzeige im CTRPluginFramework.
+
+0.1.1 – Neues Tastenkürzel
+  Hoch + B ersetzte SELECT zum Öffnen des Menüs. Beim Spielstart
+  kam es auf Hardware weiterhin zum Einfrieren.
+
+0.1.0 – Erster 3GX-Build
+  Erste Veröffentlichung als „0.1-Entwicklungsfassung“. Enthielt ein
+  CTRPluginFramework-Menü mit SELECT, einen experimentellen Tonfilter
+  und einen optionalen Shiny-Testschalter. Der Begegnungszähler war
+  als deaktivierter Eintrag vorgesehen.
+
+HARDWARESTAND
+Die bestätigten Tests stammen vom New Nintendo 3DS XL des Nutzers.
+Die noch offenen Zielmodelle sind Old Nintendo 3DS, Old Nintendo 3DS XL
+und New Nintendo 3DS. Für die Geschenke-Alpha steht die gezielte
+Bestätigung der Übergabe von Typ:Null und Venicro weiterhin aus.
