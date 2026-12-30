@@ -25,6 +25,7 @@ class Run:
         self.zip_path = str(release.path.resolve()) if release else None
         self.zip_version = release.version if release else None
         self.source = str(template.source) if template else None
+        self.target = str(template.target) if template else None
         self.template = template
         self.overwrite_all = overwrite_all
         self.auto_eject = auto_eject
@@ -55,6 +56,7 @@ class Run:
             "mode": self.mode, "requested_mode": self.requested_mode, "pass": self.pass_no,
             "devices": self.identities, "zip_path": self.zip_path, "zip_version": self.zip_version,
             "original_source": self.source,
+            "target": self.target,
             "release": [str(release.path.resolve()), core.digest(release.plugin)] if release else None,
             "source": str(self.template.source) if self.template else None,
             "files": {str(k): v for k, v in self.template.files.items()} if self.template else {},
@@ -82,7 +84,7 @@ class Run:
                 raise ValueError("Die ZIP wurde seit der Pause verändert.")
         template = None
         if meta["source"] and meta["pass"] == 1:
-            template = distribution.Template(meta["source"], store.base)
+            template = distribution.Template(meta["source"], store.base, meta.get("target"))
             if {str(k): v for k, v in template.files.items()} != meta["files"]:
                 raise ValueError("Der Vorlagenordner wurde seit der Pause verändert.")
         identities = {int(k): v for k, v in meta.get("devices", {}).items()}
@@ -93,6 +95,7 @@ class Run:
         run.zip_path = meta.get("zip_path", run.zip_path)
         run.zip_version = meta.get("zip_version", run.zip_version)
         run.source = meta.get("original_source", run.source)
+        run.target = meta.get("target", run.target)
         run.requested_mode = meta.get("requested_mode", run.mode)
         run.pass_no = meta["pass"]
         run.choice = meta["choice"]
@@ -113,7 +116,8 @@ class Run:
     def remember(self):
         core.save_json(self.store.base / "Letzte Auswahl.json", {
             "devices": self.identities, "mode": self.requested_mode, "zip": self.zip_path, "version": self.zip_version,
-            "source": self.source, "overwrite_all": self.overwrite_all, "auto_eject": self.auto_eject
+            "source": self.source, "target": self.target,
+            "overwrite_all": self.overwrite_all, "auto_eject": self.auto_eject
         })
 
     def forget(self):

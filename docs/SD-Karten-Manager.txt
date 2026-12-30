@@ -1,11 +1,11 @@
-SH SD-Karten Manager 0.8.0
+﻿SH SD-Karten Manager 0.9.0
 Portable Windows-Anwendung
 
 Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.
 
 START
 
-SH SD-Karten Manager 0.8.0.exe in einem beschreibbaren Ordner auf dem PC starten.
+SH SD-Karten Manager 0.9.0.exe in einem beschreibbaren Ordner auf dem PC starten.
 Die Anwendung legt neben der EXE den Ordner Shinyhelfer-Daten an.
 Bei einem Umzug die EXE und diesen Ordner gemeinsam kopieren.
 Es ist keine Python-Installation nötig.
@@ -34,7 +34,7 @@ GERÄTENAME dieselben Einstellungen. Frühere Funde behalten ihren
 Namen. Eindeutig zugeordnete Funde ohne Namen können beim Abgleich
 aller Geräte ergänzt werden. Änderungen im Editor haben Vorrang.
 
-Bestehende Zuordnungen aus 0.7.1 bleiben erhalten. Beim nächsten
+Bestehende Zuordnungen aus 0.8.0 bleiben erhalten. Beim nächsten
 Serienlauf prüft der Manager die Namen einmal pro Karte. Mit
 GERÄT ENTFERNEN die Zuordnung nach Bestätigung lösen. Sicherungen,
 SD-Daten und Funde bleiben erhalten. Bei einer Ersatzkarte den
@@ -55,7 +55,7 @@ eingerichteten Geräte sind zunächst ausgewählt. Häkchen einzeln
 ändern oder ALLE AUSWÄHLEN bzw. AUSWAHL LEEREN verwenden.
 Die Starttaste zeigt die Anzahl. Mindestens ein Gerät auswählen.
 
-LETZTE AUSWAHL übernimmt Aufgaben, Karten, ZIP und Ordner vom
+LETZTE AUSWAHL übernimmt Aufgaben, Karten, ZIP und Zielordner vom
 letzten abgeschlossenen Lauf. Die Einstellungen vor dem Start
 prüfen. Fehlende Pfade neu auswählen. Karten einzeln in beliebiger
 Reihenfolge einlegen. Der Manager prüft jede Karte zweimal. Eine
@@ -119,9 +119,21 @@ Schaltfläche für übersprungene Dateien die Dateinamen anzeigen. Für die Frei
 
 SPIELSTÄNDE
 
-Den Ordner selbst wählen, den du ins SD-Stammverzeichnis kopieren
-möchtest. Beispiel: Desktop\3ds landet unter D:\3ds. Die Unterordner
-bleiben erhalten. Die Vorschau zeigt nach der Auswahl die Zielpfade.
+Mit ORDNER WÄHLEN den PC-Ordner auswählen, in dem deine Spielstände
+liegen. Der Manager kopiert alle Dateien und Unterordner. Einzelne
+Spielstanddateien kannst du hier nicht auswählen.
+
+Standardmäßig landet der Ordner im Stammverzeichnis der SD-Karte.
+Beispiel für einen PC-Ordner namens US mit der Datei Hunt Anego\main
+D:\US\Hunt Anego\main
+
+Unter ZIELORDNER AUF DER SD-KARTE kannst du den Pfad für alle
+ausgewählten Geräte ändern. Gib den Ordner ohne Laufwerksbuchstaben
+ein. Bei \3ds\Checkpoint\saves\US wird die Datei nach
+D:\3ds\Checkpoint\saves\US\Hunt Anego\main kopiert. Für andere
+Apps den passenden Zielordner und die benötigte Struktur wählen.
+Die Vorschau aktualisiert sich bei der Eingabe. Beim Fortsetzen
+und über LETZTE AUSWAHL bleibt der Zielordner erhalten.
 Bei jedem Kartenwechsel prüft der Manager die Dateien und zeigt Neu,
 Ersetzen oder Identisch an. Über ZIELPFADE und per Doppelklick auf
 eine Zeile lässt sich der vollständige Pfad ansehen.
@@ -192,6 +204,18 @@ bleiben Begegnungen, Multi-Stand und Phase leer. Bei SPEICHERN wird
 eine neue Fassung mit Zeitstempel erstellt. VERWERFEN macht nicht
 gespeicherte Änderungen rückgängig.
 
+GESAMTARCHIV ALS PDF EXPORTIEREN
+
+Im ARCHIV-EDITOR die Änderungen speichern und neben TXT LADEN
+auf PDF EXPORTIEREN klicken. DUNKEL für den Bildschirm oder HELL
+für den Druck wählen. Mit SPEICHERN UNTER den Dateinamen festlegen.
+Die PDF enthält das gesamte Archiv beider Editionen, auch wenn
+eine Suche oder ein Filter gerade nur einzelne Funde anzeigt.
+
+Auf die Zusammenfassung folgen alle Funde, die neuesten zuerst.
+Unbekannte Werte bleiben ausgeblendet. Gespeicherte Nullwerte
+bleiben sichtbar. Die A4-Seiten sind nummeriert.
+
 BEDIENUNG DER TABELLE
 
 Klick auf eine Spaltenüberschrift sortiert die angezeigten Funde.
@@ -214,7 +238,7 @@ leer bleiben. 00:00 bezeichnet Mitternacht.
 
 ARCHIVFORMATE UND SHINYHELFER 0.7.3
 
-Für die Installation die gemeinsame ZIP 0.7.3 wählen.
+Für das Gesamtarchiv mit 65 Funden die gemeinsame ZIP 0.7.3 wählen.
 Im Serienlauf SHINYHELFER INSTALLIEREN ODER AKTUALISIEREN aktivieren.
 Für die Verteilung der vorhandenen Fassung LETZTES GESAMTARCHIV
 VERTEILEN wählen. Falls seitdem neue Funde auf den Geräten hinzugekommen
@@ -249,10 +273,8 @@ der anderen Edition bleiben im Plugin schreibgeschützt.
 
 TESTSTAND
 
-Die portable EXE mit eingebettetem Symbol wurde unter Windows
-in einem separaten Ordner gestartet. Simulierte Karten mit 1, 2,
-4 und 6 Geräten sowie 3 von 6 geprüft. Die Auswahl blieb nach
-Pausen erhalten. Die Tests umfassten Namensvergabe, Wiederherstellung
-bei Schreibfehlern, übersprungene Dateien, falsche Karten, beide
-Durchläufe, Editoränderungen und Löschungen. Das Gesamtarchiv wurde in zwölf simulierten Titelordnern bytegleich geprüft.
-Der Praxistest von Manager 0.8.0 auf echten SD-Karten steht aus.
+Der Manager 0.9.0 wurde unter Windows als portable EXE gestartet.
+Zielordner, Sicherungen und Fortsetzen wurden mit zwei simulierten
+SD-Karten geprüft. Beide PDF-Varianten enthielten trotz aktivem
+Filter alle 65 Funde des Testarchivs. Die Tests mit echten Karten
+und der Ausdruck der hellen PDF stehen noch aus.

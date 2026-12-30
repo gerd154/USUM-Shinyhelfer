@@ -1,3 +1,9 @@
+# SH SD-Karten Manager 0.9.0
+
+- Spielstände in einen frei wählbaren SD-Zielordner kopieren. Die Vorschau zeigt den neuen Pfad. Der Manager merkt ihn sich bei Pausen und für die letzte Auswahl.
+- Das Gesamtarchiv im Archiv-Editor als PDF exportieren. Zur Wahl stehen eine dunkle Bildschirmfassung und eine helle Druckfassung. Beide enthalten alle Funde und eine Zusammenfassung.
+- Geprüft unter Windows mit simulierten SD-Karten. Der Praxistest auf echten Karten und der Ausdruck stehen aus.
+
 # SH SD-Karten Manager 0.8.0
 
 Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.

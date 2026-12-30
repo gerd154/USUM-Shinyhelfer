@@ -1,6 +1,7 @@
 """Transfer a fixed template to an assigned Luma SD card, preserving originals."""
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import os
+import re
 import stat
 
 import manager as core
@@ -17,25 +18,39 @@ def check_path(path):
         raise ValueError(f"Umgeleiteter Pfad: {path}")
 
 
+def destination(text):
+    value = str(text).replace("/", "\\")
+    if value.startswith("\\\\") or not value.strip("\\"):
+        raise ValueError("Bitte einen Ordner auf der SD-Karte angeben.")
+    parts = value.strip("\\").split("\\")
+    for part in parts:
+        if (not part or part.startswith(" ") or part.endswith((" ", "."))
+                or re.search(r'[<>:"|?*\x00-\x1f]', part) or PureWindowsPath(part).is_reserved()
+                or len(part.encode("utf-16-le")) > 510):
+            raise ValueError(f"Ungültiger Zielordner: {text}")
+    if parts[0].casefold() in ("luma", "nintendo 3ds", "boot.firm", "boot.3dsx"):
+        raise ValueError(f"Geschützter Zielordner: {parts[0]}")
+    return Path(*parts)
+
+
 class Template:
-    def __init__(self, source, base):
+    def __init__(self, source, base, target=None):
         self.source = Path(source).resolve(strict=True)
         if self.source == Path(self.source.anchor) or base.is_relative_to(self.source) or self.source.is_relative_to(base):
             raise ValueError("Bitte einen eigenen Vorlagenordner auf dem PC wählen.")
         if not self.source.is_dir():
             raise ValueError("Bitte einen Vorlagenordner auswählen.")
         self.files = {}
-        self.directories = {Path(self.source.name)}
-        if self.source.name.casefold() in ("luma", "nintendo 3ds", "boot.firm", "boot.3dsx"):
-            raise ValueError(f"Geschützter Zielordner: {self.source.name}")
+        self.target = destination(self.source.name if target is None else target)
+        self.directories = {self.target, *self.target.parents} - {Path(".")}
         for folder, dirs, names in os.walk(self.source, onerror=self.fail):
             for name in dirs + names:
                 check_path(Path(folder) / name)
             for name in dirs:
-                self.directories.add((Path(folder) / name).relative_to(self.source.parent))
+                self.directories.add(self.target / (Path(folder) / name).relative_to(self.source))
             for name in names:
                 path = Path(folder) / name
-                relative = path.relative_to(self.source.parent)
+                relative = self.target / path.relative_to(self.source)
                 if not core.present(path):
                     raise ValueError(f"Datei fehlt: {path}")
                 self.files[relative] = core.digest(path.read_bytes())
@@ -46,10 +61,18 @@ class Template:
     def fail(error):
         raise error
 
+    def retarget(self, folder):
+        target = destination(folder)
+        paths = {target / path.relative_to(self.target): digest for path, digest in self.files.items()}
+        directories = {target / path.relative_to(self.target) for path in self.directories
+                       if path.is_relative_to(self.target)}
+        self.directories = directories | (set(target.parents) - {Path(".")})
+        self.target, self.files = target, paths
+
     def preview(self, root=None):
         rows = {}
         for relative, expected in self.files.items():
-            source = self.source.parent / relative
+            source = self.source / relative.relative_to(self.target)
             check_path(source)
             if core.digest(source.read_bytes()) != expected:
                 raise ValueError(f"Die Vorlage wurde verändert: {relative}")
@@ -82,7 +105,7 @@ class Template:
         if preview is not None and rows != preview:
             raise ValueError("Die Zieldateien haben sich seit der Vorschau geändert.")
         for relative, state in rows.items():
-            source, target = self.source.parent / relative, root / relative
+            source, target = self.source / relative.relative_to(self.target), root / relative
             data = source.read_bytes()
             if core.digest(data) != self.files[relative]:
                 raise ValueError(f"Die Vorlage wurde während des Serienlaufs verändert: {relative}")

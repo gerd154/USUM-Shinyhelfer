@@ -16,7 +16,7 @@ import batch
 from editor import Editor
 
 APP_NAME = "SH SD-Karten Manager"
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 EJECT_DELAYS_MS = (1000, 2000, 3000)
 
 BG, PANEL, WHITE, GOLD = "#111415", "#24292b", "#f2f1e9", "#ffda7c"
@@ -764,10 +764,24 @@ class App:
                     return
                 template = candidate
                 source = Path(path)
-                folder_name.configure(text=f"{source} → \\{source.name}")
+                folder_name.configure(text=str(source))
                 saves.set(True)
+                target.set(f"\\{template.target}")
                 self.draw_paths(paths, rows, self.card)
                 notice.configure(text="")
+
+        def update_target(*args):
+            if not source:
+                return
+            try:
+                folder = distribution.destination(target.get())
+                if template.target != folder:
+                    template.retarget(folder)
+                self.draw_paths(paths, dict.fromkeys(template.files, "Ziel"), None)
+                notice.configure(text="")
+            except (OSError, ValueError) as exc:
+                fill(paths, [])
+                notice.configure(text=str(exc))
 
         checkbox("Shinyhelfer installieren oder aktualisieren", install)
         line = row(frame, (2, 6))
@@ -792,6 +806,14 @@ class App:
         folder_name = label(line, "Kein Vorlagenordner gewählt", DIM, 10)
         folder_name.configure(wraplength=390)
         folder_name.pack(side="left")
+        label(frame, "Wähle den Ordner mit deinen Spielständen. Der Manager kopiert alle Dateien\n"
+              "und Unterordner. Einzelne Spielstanddateien kannst du hier nicht auswählen.",
+              DIM, 10).pack(fill="x", padx=22, pady=(0, 5))
+        line = row(frame, (0, 5))
+        label(line, "Zielordner auf der SD-Karte", WHITE, 10).pack(side="left", padx=(22, 8))
+        target = tk.StringVar(dialog)
+        ttk.Entry(line, textvariable=target).pack(side="left", fill="x", expand=True)
+        target.trace_add("write", update_target)
         paths = self.path_table(frame)
         paths.configure(height=2)
         line = row(frame, (0, 8))
@@ -845,6 +867,7 @@ class App:
                 install.set(bool(last["zip"]))
                 saves.set(bool(last["source"]))
                 release = source = template = None
+                target.set("")
                 fill(paths, [])
                 zip_name.configure(text="Keine ZIP gewählt")
                 folder_name.configure(text="Kein Vorlagenordner gewählt")
@@ -859,10 +882,10 @@ class App:
                         missing.append("ZIP neu wählen")
                 if saves.get():
                     try:
-                        template = distribution.Template(last["source"], self.store.base)
+                        template = distribution.Template(last["source"], self.store.base, last.get("target"))
                         source = template.source
                         folder_name.configure(text=str(source))
-                        self.draw_paths(paths, template.preview(), None)
+                        target.set(f"\\{template.target}")
                     except (OSError, ValueError):
                         folder_name.configure(text=f"Ordner fehlt: {last['source']}")
                         missing.append("Ordner neu wählen")
@@ -885,7 +908,9 @@ class App:
                 if install.get() and core.Release.load(release.path) != release:
                     raise ValueError("Die ZIP wurde geändert. Bitte neu auswählen.")
                 if saves.get():
-                    template.preview()
+                    if distribution.destination(target.get()) != template.target:
+                        raise ValueError("Bitte den Zielordner prüfen.")
+                    self.draw_paths(paths, template.preview(self.card), self.card)
                 run = batch.Run(self.store, mode.current(), release if install.get() else None, previous,
                                 template if saves.get() else None, policy.current() == 1, auto_eject.get(),
                                 slots={i for i, flag in selected.items() if flag.get()})

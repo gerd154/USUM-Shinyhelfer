@@ -7,7 +7,9 @@ from pathlib import Path
 from uuid import uuid4
 
 import archive as arc
+import archive_pdf
 import library
+import manager as core
 
 BG, PANEL, WHITE, GOLD = "#111415", "#24292b", "#f2f1e9", "#ffda7c"
 DIM, FONT = "#b5bfbe", "Consolas"
@@ -347,6 +349,8 @@ class Editor:
             picker.cancel()
         self.txt_button = button(filters, "TXT laden", self.load_txt)
         self.txt_button.pack(side="left", padx=4)
+        self.pdf_button = button(filters, "PDF exportieren", self.export_pdf, primary=True)
+        self.pdf_button.pack(side="left", padx=4)
         self.count = tk.Label(filters, bg=BG, fg=DIM)
         self.count.pack(side="right")
         box = tk.Frame(parent, bg=BG, highlightbackground="#68716d", highlightthickness=1)
@@ -371,6 +375,7 @@ class Editor:
         selected = bool(self.table.selection())
         available = self.revision is not None
         self.txt_button.configure(state="normal" if available and not self.dirty else "disabled")
+        self.pdf_button.configure(state="normal" if available else "disabled")
         for item, active in zip(self.buttons, (available, selected, selected, self.dirty, self.dirty)):
             item.configure(state="normal" if active else "disabled")
 
@@ -387,6 +392,54 @@ class Editor:
         self.finds = dict(revision.finds) if revision else {}
         self.dirty = False
         self.refresh()
+
+    def export_pdf(self):
+        if self.dirty:
+            messagebox.showinfo("PDF exportieren", "Bitte speichere zuerst die Änderungen am Gesamtarchiv.",
+                                parent=self.parent)
+            return
+        dialog = tk.Toplevel(self.parent)
+        dialog.title("PDF exportieren")
+        dialog.transient(self.parent.winfo_toplevel())
+        dialog.configure(bg=BG, padx=22, pady=18)
+        dialog.resizable(False, False)
+        dark = tk.BooleanVar(dialog, value=True)
+        tk.Label(dialog, text="GESAMTARCHIV ALS PDF EXPORTIEREN", fg=GOLD, bg=BG,
+                 font=(FONT, 13), anchor="w").pack(fill="x")
+        tk.Label(dialog, text=f"{len(self.finds)} Funde aus Ultra Sonne und Ultra Mond.\n"
+                 "Der Export umfasst auch ausgefilterte Funde.", fg=WHITE, bg=BG,
+                 font=(FONT, 10), justify="left", anchor="w").pack(fill="x", pady=14)
+        for label, value in (("Dunkel", True), ("Hell · Für den Druck", False)):
+            tk.Radiobutton(dialog, text=label, variable=dark, value=value, bg=PANEL, fg=WHITE,
+                           selectcolor=BG, activebackground=PANEL, activeforeground=GOLD,
+                           anchor="w", font=(FONT, 11), padx=8, pady=6).pack(fill="x", pady=2)
+
+        def save():
+            path = filedialog.asksaveasfilename(parent=dialog, title="Gesamtarchiv speichern",
+                                                initialfile="SH-Gesamtarchiv.pdf", defaultextension=".pdf",
+                                                filetypes=[("PDF-Datei", "*.pdf")], confirmoverwrite=True)
+            if not path:
+                return
+            try:
+                output = Path(path)
+                if output.suffix.lower() != ".pdf":
+                    raise ValueError("Bitte einen Dateinamen mit der Endung .pdf wählen.")
+                stamp = datetime.strptime(self.revision.path.parents[1].name[:10], "%Y-%m-%d")
+                data = archive_pdf.export(self.finds.values(), stamp.strftime("%d.%m.%Y"), dark.get())
+                core.save_bytes(output, data)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror("PDF exportieren", str(exc), parent=dialog)
+                return
+            dialog.destroy()
+            messagebox.showinfo("PDF exportieren", f"Gesamtarchiv gespeichert:\n{path}", parent=self.parent)
+
+        controls = tk.Frame(dialog, bg=BG)
+        controls.pack(fill="x", pady=(16, 0))
+        button(controls, "Speichern unter …", save, True).pack(side="right", padx=(6, 0))
+        button(controls, "Abbrechen", dialog.destroy).pack(side="right")
+        dialog.bind("<Escape>", lambda event: dialog.destroy())
+        dialog.grab_set()
+        dialog.wait_window()
 
     def load_txt(self):
         path = filedialog.askopenfilename(parent=self.parent, title="TXT des aktuellen Gesamtarchivs",
