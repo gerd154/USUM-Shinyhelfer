@@ -1,7 +1,22 @@
-# USUM Shinyhelfer & SH SD-Karten Manager
+# USUM Shinyhelfer – automatischer Pokémon Shiny-Zähler für Nintendo 3DS / Automatic Shiny Hunting Counter
 
-Du willst Shinys hunten und dabei alle Begegnungen automatisch mitzählen lassen? Hast du deine Shiny-Jagden bisher von Hand in verschiedenen Apps dokumentiert, zum Beispiel auf deinem Handy? Dafür gibt es jetzt eine einfache Lösung. Der Shinyhelfer zählt deine Begegnungen je nach Jagdmethode. Du kannst deine Shiny-Funde archivieren und später in der Statistik nachsehen, wie viele Begegnungen du für deine Jagden gebraucht hast. Das deutschsprachige Plugin läuft direkt auf dem Nintendo 3DS in Pokémon Ultrasonne und Ultramond 1.0.
-Zwei deutschsprachige Werkzeuge für die Shiny-Jagd in **Pokémon Ultrasonne und Ultramond 1.0** auf dem Nintendo 3DS. Der Shinyhelfer zählt Begegnungen und verwaltet Funde auf der Konsole. Der optionale Windows-Manager verteilt das Plugin, sichert die Daten und führt Archive mehrerer Geräte zusammen.
+> **Wichtig / Important:** Der Shinyhelfer und der SH SD-Karten Manager sind ausschließlich auf Deutsch verfügbar. Der Shinyhelfer wurde ausschließlich mit der deutschen Version 1.0 von Pokémon Ultrasonne und Ultramond getestet. Andere Sprachfassungen sowie Spielupdates 1.1 und 1.2 wurden nicht freigegeben. Der Hardwaretest von Shinyhelfer 0.7.3 steht noch aus.
+>
+> Both tools are available in German only. The plugin has only been tested with the German version 1.0 of Pokémon Ultra Sun and Ultra Moon. Other languages and game updates 1.1/1.2 are not supported or validated for this release. Hardware testing of plugin 0.7.3 is still pending.
+
+## Shiny-Jagden direkt auf dem 3DS zählen
+
+Der USUM Shinyhelfer ist ein kostenloses, unabhängiges 3GX-Plugin für Pokémon Ultrasonne und Ultramond. Er zählt Begegnungen automatisch auf dem Nintendo 3DS, dokumentiert SOS-Ketten und Softresets und hilft dir, Shiny-Funde zu archivieren. Der optionale SH SD-Karten Manager für Windows unterstützt Installation, Sicherungen und das Zusammenführen der Archive mehrerer Konsolen.
+
+[Downloads und Alpha-Releases](https://github.com/gerd154/USUM-Shinyhelfer/releases) · [English overview](#english-overview) · [Installationsanleitung](docs/Shinyhelfer.txt)
+
+## English overview
+
+USUM Shinyhelfer is an automatic encounter counter and shiny hunting tracker for Pokémon Ultra Sun and Ultra Moon (USUM) on Nintendo 3DS. It runs directly on a Luma3DS console with the 3GX plugin loader enabled. Track SOS chains, wild encounters, legendary and Ultra Beast encounters across soft resets, and static or gift hunts (alpha). Archive shiny finds, review hunt statistics and use optional shiny alerts and reset protection.
+
+The optional Windows SH SD Card Manager installs the plugin, backs up data, combines archives from up to six devices, and exports archives to PDF. **German-only software; only German USUM version 1.0 has been tested.** This is a public alpha, not a fully validated release. The optional force-shiny test mode alters the game; keep it off for regular hunts. Back up your game saves and SD card before installation.
+
+[Plugin release 0.7.3](https://github.com/gerd154/USUM-Shinyhelfer/releases/tag/shinyhelfer-0.7.3-manager-0.8.0-alpha.1) · [Windows manager 0.9.0](https://github.com/gerd154/USUM-Shinyhelfer/releases/tag/manager-0.9.0-alpha.1) · [Report an issue](https://github.com/gerd154/USUM-Shinyhelfer/issues)
 
 Die meisten Ideen für den Shinyhelfer und den SH SD-Karten Manager stammen von bERNI. OpenAI Codex übernahm die technische Umsetzung beider Programme. bERNI leitete das Projekt und testete die Funktionen auf echter Hardware.
 
@@ -11,12 +26,12 @@ Die eigenen Projektteile von bERNI dürfen kostenlos genutzt, verändert und unt
 
 ## Downloads
 
-**Öffentlicher Alpha-Test.** In **Releases** die gewünschte Datei unter **Assets** auswählen. Vor der Installation den Spielstand im Spiel speichern und die SD-Kartendaten sichern. Bei einem Fehler bitte Edition, Gerätemodell, Version und die Schritte bis zum Fehler angeben. Persönliche Daten und Spielstände gehören nicht in Fehlerberichte.
+**Öffentlicher Alpha-Test.** In [Releases](https://github.com/gerd154/USUM-Shinyhelfer/releases) die gewünschte Datei unter **Assets** auswählen. Vor der Installation den Spielstand im Spiel speichern und die SD-Kartendaten sichern. Bei einem Fehler bitte Edition, Gerätemodell, Version und die Schritte bis zum Fehler angeben. Persönliche Daten und Spielstände gehören nicht in Fehlerberichte.
 
 | Programm | Datei | Einsatz |
 | --- | --- | --- |
-| Shinyhelfer 0.7.3 | USUM-Shinyhelfer-0.7.3-Testfassung.zip | Gemeinsames Plugin für beide Editionen |
-| SH SD-Karten Manager 0.8.0 | SH-SD-Karten-Manager-0.8.0-Windows.zip | Portable Windows-Anwendung mit Archiv-Editor |
+| Shinyhelfer 0.7.3 | [USUM-Shinyhelfer-0.7.3-Testfassung.zip](https://github.com/gerd154/USUM-Shinyhelfer/releases/tag/shinyhelfer-0.7.3-manager-0.8.0-alpha.1) | Gemeinsames Plugin für beide Editionen |
+| SH SD-Karten Manager 0.9.0 | [SH-SD-Karten-Manager-0.9.0-Windows.zip](https://github.com/gerd154/USUM-Shinyhelfer/releases/tag/manager-0.9.0-alpha.1) | Portable Windows-Anwendung mit Archiv-Editor |
 
 ## Shinyhelfer auf dem 3DS
 
@@ -41,11 +56,11 @@ Der Shinyhelfer unterstützt Jagden auf mehrere Geräte mit manueller Standüber
 4. Zum Zusammenführen **Sammeln und anschließend verteilen** wählen. Das letzte Gesamtarchiv bleibt die Grundlage. Im integrierten Editor gespeicherte Änderungen und Löschungen haben Vorrang. Beim zweiten Durchlauf wird die neue Fassung nach Bestätigung auf die ausgewählten Karten übertragen.
 5. Beim Verteilen von Spielständen den zu kopierenden Ordner wählen. Die Vorschau zeigt die Zielpfade. Originale werden vor dem Ersetzen gesichert.
 
-[Anleitung für den Manager](docs/SD-Karten-Manager.txt) · [Änderungen in 0.8.0](docs/CHANGELOG-Manager.md)
+[Anleitung für den Manager](docs/SD-Karten-Manager.txt) · [Änderungen in 0.9.0](docs/CHANGELOG-Manager.md)
 
 ## Teststand
 
-Der Shinyhelfer wurde auf Old 3DS, Old 3DS XL und New 3DS XL eingesetzt. Die Checkliste für Version 0.7.2 wurde in beiden Editionen bestätigt. Die neue X11-Schrift in Version 0.7.3 wurde in beiden ARM-Simulationen geprüft. Der Hardwaretest von 0.7.3 steht noch aus. Die neuen Funktionen des Managers 0.8.0 wurden unter Windows mit simulierten SD-Karten geprüft. Der Praxistest dieser Manager-Version mit echten Karten steht noch aus.
+Der Shinyhelfer wurde auf Old 3DS, Old 3DS XL und New 3DS XL eingesetzt. Die Checkliste für Version 0.7.2 wurde in beiden Editionen bestätigt. Die neue X11-Schrift in Version 0.7.3 wurde in beiden ARM-Simulationen geprüft. Der Hardwaretest von 0.7.3 steht noch aus. Der Manager 0.9.0 wurde unter Windows mit simulierten SD-Karten geprüft; beide PDF-Varianten wurden geprüft. Der Praxistest mit echten Karten und der Ausdruck stehen noch aus.
 
 ## Entwicklung
 
