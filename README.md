@@ -8,7 +8,7 @@
 
 Der USUM Shinyhelfer ist ein kostenloses, unabhängiges 3GX-Plugin für Pokémon Ultrasonne und Ultramond. Er zählt Begegnungen automatisch auf dem Nintendo 3DS, dokumentiert SOS-Ketten und Softresets und hilft dir, Shiny-Funde zu archivieren. Der optionale SH SD-Karten Manager für Windows unterstützt Installation, Sicherungen und das Zusammenführen der Archive mehrerer Konsolen.
 
-[Downloads und Alpha-Releases](https://github.com/gerd154/USUM-Shinyhelfer/releases) · [English overview](#english-overview) · [Installationsanleitung](docs/Shinyhelfer.txt)
+[Projektwebsite](https://gerd154.github.io/USUM-Shinyhelfer/) · [English website](https://gerd154.github.io/USUM-Shinyhelfer/en/) · [Downloads und Alpha-Releases](https://github.com/gerd154/USUM-Shinyhelfer/releases) · [English overview](#english-overview) · [Installationsanleitung](docs/Shinyhelfer.txt)
 
 ## English overview
 
